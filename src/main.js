@@ -150,16 +150,18 @@ if (renderer) {
     shapes: [sphere(COUNT, 16), spiral(COUNT, 22), torus(COUNT, 15, 5), cubeShell(COUNT, 24)],
   });
 
+  // camLook is offset from the cluster so the glowing mass lands on the side
+  // OPPOSITE the text (left-text stops -> cluster right of frame, and vice-versa).
   const STOPS = [
     { cluster: new THREE.Vector3(0, 0, 0), camPos: new THREE.Vector3(0, 4, 80), camLook: new THREE.Vector3(0, 0, 0) },
     { cluster: new THREE.Vector3(-46, 10, -150), label: "RAZORPAY", color: 0x7cf0d0, shape: () => cubeShell(3600, 16),
-      camPos: new THREE.Vector3(-12, 14, -92), camLook: new THREE.Vector3(-46, 10, -150) },
+      camPos: new THREE.Vector3(-86, 16, -86), camLook: new THREE.Vector3(-86, 10, -150) },
     { cluster: new THREE.Vector3(50, -10, -300), label: "PLATFORM", color: 0x8ab4ff, shape: () => torus(3600, 11, 3.2),
-      camPos: new THREE.Vector3(84, -2, -250), camLook: new THREE.Vector3(50, -10, -300) },
+      camPos: new THREE.Vector3(90, -4, -236), camLook: new THREE.Vector3(90, -10, -300) },
     { cluster: new THREE.Vector3(-42, 16, -450), label: "PROJECTS", color: 0xc9a3ff, shape: () => sphere(3600, 11),
-      camPos: new THREE.Vector3(-8, 22, -398), camLook: new THREE.Vector3(-42, 16, -450) },
-    { cluster: new THREE.Vector3(0, 0, -600), label: "CONTACT", color: 0xffd38a, shape: () => spiral(4200, 16),
-      camPos: new THREE.Vector3(0, 6, -524), camLook: new THREE.Vector3(0, 0, -600) },
+      camPos: new THREE.Vector3(-82, 22, -386), camLook: new THREE.Vector3(-82, 16, -450) },
+    { cluster: new THREE.Vector3(0, 0, -600), label: "CONTACT", color: 0xffd38a, shape: () => spiral(4200, 16), hideLabel: true,
+      camPos: new THREE.Vector3(0, 20, -540), camLook: new THREE.Vector3(0, 18, -600) },
   ];
 
   const satellites = [];
@@ -174,9 +176,11 @@ if (renderer) {
     }));
     pts.position.copy(s.cluster);
     scene.add(pts);
-    const lab = labelSprite(s.label, "#" + new THREE.Color(s.color).getHexString());
-    lab.position.copy(s.cluster).add(new THREE.Vector3(0, 24, 0));
-    scene.add(lab);
+    if (!s.hideLabel) {
+      const lab = labelSprite(s.label, "#" + new THREE.Color(s.color).getHexString());
+      lab.position.copy(s.cluster).add(new THREE.Vector3(0, 24, 0));
+      scene.add(lab);
+    }
     satellites.push(pts);
   });
 
@@ -212,7 +216,7 @@ if (renderer) {
 
   // ---- comet streaks ----
   const comets = [];
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 3; i++) {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(new Array(24 * 3).fill(0), 3));
     const line = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x8ab4ff, transparent: true, opacity: 0.5 }));
@@ -225,7 +229,7 @@ if (renderer) {
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth, window.innerHeight),
-    0.85, 0.6, 0.2
+    0.5, 0.55, 0.22
   );
   composer.addPass(bloom);
 
@@ -267,7 +271,7 @@ if (renderer) {
     lenis.raf(now);
     if (!reduceMotion) {
       stepMorph(core, dt);
-      core.pts.rotation.y += dt * 0.06;
+      core.pts.rotation.y += dt * 0.035;
       satellites.forEach((p, k) => { p.rotation.y += dt * (0.12 + k * 0.02); p.rotation.x += dt * 0.03; });
       comets.forEach((c) => {
         c.ang += c.sp;

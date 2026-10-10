@@ -13,8 +13,7 @@
       rel="stylesheet"
     />
     <!-- Critical inline CSS: prevents the flash of unstyled content before the
-         JS-injected stylesheet loads. Paints a dark ground + full-screen loader
-         that covers the (unstyled) content until the real CSS takes over. -->
+         JS-injected stylesheet loads. -->
     <style>
       html, body { margin: 0; background: #02030a; }
       #scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
@@ -32,72 +31,102 @@
 
     <header class="chrome">
       <a class="brand" href="#hero">Abhishek&nbsp;Kumar</a>
-      <nav><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+      <nav>
+        <a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+        <a class="nav-cta" href="/abhishek-kumar-resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </nav>
     </header>
 
     <main id="scroll">
       <!-- 0 HERO -->
       <section class="panel hero" id="hero" data-stop="0">
-        <p class="kicker">Senior Frontend Engineer · Bengaluru</p>
-        <h1 class="display">The systems that<br /><i>payments run on.</i></h1>
-        <p class="lede">
-          I'm Abhishek Kumar. I build the frontend and the services behind
-          India's payments — reconciliation, settlements, ledgers — at the scale
-          of millions of transactions a day.
-        </p>
-        <p class="scroll-hint">scroll to travel ↓</p>
+        <div class="content">
+          <p class="kicker">Senior Frontend Engineer · Bengaluru</p>
+          <h1 class="display">The systems that<br /><i>payments run on.</i></h1>
+          <p class="lede">
+            I'm Abhishek Kumar. I build the frontend and the services behind
+            India's payments — reconciliation, settlements, ledgers — at the scale
+            of millions of transactions a day.
+          </p>
+          <ul class="metrics">
+            <li><strong>4+</strong><span>years in fintech</span></li>
+            <li><strong>Millions</strong><span>txns reconciled / day</span></li>
+            <li><strong>100K+</strong><span>users served</span></li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn primary" href="#work">Explore the work</a>
+            <a class="btn ghost" href="/abhishek-kumar-resume.pdf" target="_blank" rel="noopener">Résumé</a>
+          </div>
+          <p class="scroll-hint">scroll to travel ↓</p>
+        </div>
       </section>
 
       <!-- 1 WORK: RECONCILIATION -->
       <section class="panel left" id="work" data-stop="1">
-        <p class="stop-label">01 — Razorpay</p>
-        <h2 class="display sm">Reconciliation<br />at scale.</h2>
-        <p class="body">
-          Senior Frontend Engineer owning financial-infrastructure surfaces —
-          reconciliation, settlements, ledger, pricing and risk. Microfrontends,
-          state, API contracts, rollout safety, and the dashboards that keep
-          millions of records in agreement.
-        </p>
-        <ul class="tags"><li>React</li><li>TypeScript</li><li>Microfrontends</li><li>Zustand</li><li>AG&nbsp;Grid</li></ul>
+        <div class="content card">
+          <p class="stop-label">01 — Razorpay · Senior Frontend Engineer</p>
+          <h2 class="display sm">Reconciliation<br />at scale.</h2>
+          <p class="body">
+            I own financial-infrastructure surfaces — reconciliation, settlements,
+            ledger, pricing and risk. Microfrontends, state, API contracts, rollout
+            safety, and the dashboards that keep millions of records in agreement.
+          </p>
+          <ul class="metrics">
+            <li><strong>50%</strong><span>less manual recon time</span></li>
+            <li><strong>Millions</strong><span>records / day</span></li>
+          </ul>
+          <ul class="tags"><li>React</li><li>TypeScript</li><li>Microfrontends</li><li>Zustand</li><li>AG&nbsp;Grid</li></ul>
+        </div>
       </section>
 
       <!-- 2 PLATFORM -->
       <section class="panel right" data-stop="2">
-        <p class="stop-label">02 — Platform</p>
-        <h2 class="display sm">Design systems,<br />moving fast.</h2>
-        <p class="body">
-          Led an infrastructure-level design-system migration across hundreds of
-          surfaces — a 20% bundle-size reduction that unblocked 10+ teams. Earlier,
-          100K+ monthly visitors at sub-2s loads and 99.9% uptime.
-        </p>
-        <ul class="tags"><li>Design Systems</li><li>Module Federation</li><li>Performance</li><li>Core Web Vitals</li></ul>
+        <div class="content card">
+          <p class="stop-label">02 — Platform &amp; Performance</p>
+          <h2 class="display sm">Design systems,<br />moving fast.</h2>
+          <p class="body">
+            Led an infrastructure-level design-system migration across hundreds of
+            surfaces, and earlier ran high-traffic marketing &amp; product web at
+            scale — fast, accessible, and reliable.
+          </p>
+          <ul class="metrics">
+            <li><strong>20%</strong><span>smaller bundles</span></li>
+            <li><strong>10+</strong><span>teams unblocked</span></li>
+            <li><strong>99.9%</strong><span>uptime</span></li>
+          </ul>
+          <ul class="tags"><li>Design Systems</li><li>Module Federation</li><li>Performance</li><li>Core Web Vitals</li></ul>
+        </div>
       </section>
 
       <!-- 3 PROJECTS -->
       <section class="panel left" id="projects" data-stop="3">
-        <p class="stop-label">03 — Projects</p>
-        <h2 class="display sm">Things I've<br />built.</h2>
-        <p class="body">
-          <b>MoneyWise</b> — a full-stack monorepo of micro-frontend finance apps
-          (OCR/PDF parsing, queues, E2E).
-          <b>Darpan</b> — WebRTC peer-to-peer video chat.
-          <b>Ecommerce</b> — React · Node · Stripe.
-        </p>
-        <ul class="tags"><li>React</li><li>Fastify</li><li>PostgreSQL</li><li>Redis</li><li>WebRTC</li></ul>
+        <div class="content card">
+          <p class="stop-label">03 — Projects</p>
+          <h2 class="display sm">Things I've<br />built.</h2>
+          <p class="body">
+            <b>MoneyWise</b> — a full-stack monorepo of micro-frontend finance apps
+            (OCR/PDF parsing, queues, E2E).
+            <b>Darpan</b> — WebRTC peer-to-peer video chat.
+            <b>Ecommerce</b> — React · Node · Stripe.
+          </p>
+          <ul class="tags"><li>React</li><li>Fastify</li><li>PostgreSQL</li><li>Redis</li><li>WebRTC</li></ul>
+        </div>
       </section>
 
       <!-- 4 CONTACT -->
       <section class="panel center-panel" id="contact" data-stop="4">
-        <p class="stop-label">04 — Let's talk</p>
-        <h2 class="display">One connected<br /><i>system.</i></h2>
-        <p class="body center">Open to senior frontend and full-stack roles.</p>
-        <div class="links">
-          <a href="mailto:abhishek022kk@gmail.com">Email</a>
-          <a href="https://www.linkedin.com/in/abhishek0810/">LinkedIn</a>
-          <a href="https://github.com/abhishekkumar08">GitHub</a>
-          <a href="#">Résumé</a>
+        <div class="content">
+          <p class="stop-label">04 — Let's talk</p>
+          <h2 class="display">One connected<br /><i>system.</i></h2>
+          <p class="body center">Open to senior frontend and full-stack roles.</p>
+          <div class="links">
+            <a href="mailto:abhishek022kk@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/abhishek0810/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/abhishekkumar08" target="_blank" rel="noopener">GitHub</a>
+            <a href="/abhishek-kumar-resume.pdf" target="_blank" rel="noopener">Résumé</a>
+          </div>
+          <p class="foot">© <span id="yr"></span> Abhishek Kumar · built with Three.js</p>
         </div>
-        <p class="foot">© <span id="yr"></span> Abhishek Kumar · built with Three.js</p>
       </section>
     </main>
 
