@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Abhishek Kumar — Senior Frontend Engineer. A cinematic journey through the systems that payments run on." />
+    <meta name="theme-color" content="#02030a" />
+    <title>Abhishek Kumar — The Payment Universe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="loader"><span>entering the universe</span></div>
+
+    <header class="chrome">
+      <a class="brand" href="#hero">Abhishek&nbsp;Kumar</a>
+      <nav><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+    </header>
+
+    <main id="scroll">
+      <!-- 0 HERO -->
+      <section class="panel hero" id="hero" data-stop="0">
+        <p class="kicker">Senior Frontend Engineer · Bengaluru</p>
+        <h1 class="display">The systems that<br /><i>payments run on.</i></h1>
+        <p class="lede">
+          I'm Abhishek Kumar. I build the frontend and the services behind
+          India's payments — reconciliation, settlements, ledgers — at the scale
+          of millions of transactions a day.
+        </p>
+        <p class="scroll-hint">scroll to travel ↓</p>
+      </section>
+
+      <!-- 1 WORK: RECONCILIATION -->
+      <section class="panel left" id="work" data-stop="1">
+        <p class="stop-label">01 — Razorpay</p>
+        <h2 class="display sm">Reconciliation<br />at scale.</h2>
+        <p class="body">
+          Senior Frontend Engineer owning financial-infrastructure surfaces —
+          reconciliation, settlements, ledger, pricing and risk. Microfrontends,
+          state, API contracts, rollout safety, and the dashboards that keep
+          millions of records in agreement.
+        </p>
+        <ul class="tags"><li>React</li><li>TypeScript</li><li>Microfrontends</li><li>Zustand</li><li>AG&nbsp;Grid</li></ul>
+      </section>
+
+      <!-- 2 PLATFORM -->
+      <section class="panel right" data-stop="2">
+        <p class="stop-label">02 — Platform</p>
+        <h2 class="display sm">Design systems,<br />moving fast.</h2>
+        <p class="body">
+          Led an infrastructure-level design-system migration across hundreds of
+          surfaces — a 20% bundle-size reduction that unblocked 10+ teams. Earlier,
+          100K+ monthly visitors at sub-2s loads and 99.9% uptime.
+        </p>
+        <ul class="tags"><li>Design Systems</li><li>Module Federation</li><li>Performance</li><li>Core Web Vitals</li></ul>
+      </section>
+
+      <!-- 3 PROJECTS -->
+      <section class="panel left" id="projects" data-stop="3">
+        <p class="stop-label">03 — Projects</p>
+        <h2 class="display sm">Things I've<br />built.</h2>
+        <p class="body">
+          <b>MoneyWise</b> — a full-stack monorepo of micro-frontend finance apps
+          (OCR/PDF parsing, queues, E2E).
+          <b>Darpan</b> — WebRTC peer-to-peer video chat.
+          <b>Ecommerce</b> — React · Node · Stripe.
+        </p>
+        <ul class="tags"><li>React</li><li>Fastify</li><li>PostgreSQL</li><li>Redis</li><li>WebRTC</li></ul>
+      </section>
+
+      <!-- 4 CONTACT -->
+      <section class="panel center-panel" id="contact" data-stop="4">
+        <p class="stop-label">04 — Let's talk</p>
+        <h2 class="display">One connected<br /><i>system.</i></h2>
+        <p class="body center">Open to senior frontend and full-stack roles.</p>
+        <div class="links">
+          <a href="mailto:abhishek022kk@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/abhishek0810/">LinkedIn</a>
+          <a href="https://github.com/abhishekkumar08">GitHub</a>
+          <a href="#">Résumé</a>
+        </div>
+        <p class="foot">© <span id="yr"></span> Abhishek Kumar · built with Three.js</p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
