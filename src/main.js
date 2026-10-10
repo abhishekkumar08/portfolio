@@ -92,6 +92,34 @@ if (renderer) {
     }
     return a;
   }
+  // sample points from rendered text -> particle positions (name in particles)
+  function textPoints(str, n) {
+    const W = 320, H = 140;
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    x.fillStyle = "#fff";
+    x.font = "bold 120px Inter, system-ui, sans-serif";
+    x.textAlign = "center";
+    x.textBaseline = "middle";
+    x.fillText(str, W / 2, H / 2 + 8);
+    const data = x.getImageData(0, 0, W, H).data;
+    const hits = [];
+    for (let py = 0; py < H; py += 1)
+      for (let px = 0; px < W; px += 1)
+        if (data[(py * W + px) * 4 + 3] > 128) hits.push(px, py);
+    const a = new Float32Array(n * 3);
+    const s = 0.1;
+    for (let i = 0; i < n; i++) {
+      const k = ((Math.random() * (hits.length / 2)) | 0) * 2;
+      const px = hits.length ? hits[k] : W / 2;
+      const py = hits.length ? hits[k + 1] : H / 2;
+      a[i * 3] = (px - W / 2) * s;
+      a[i * 3 + 1] = -(py - H / 2) * s;
+      a[i * 3 + 2] = (Math.random() - 0.5) * 2.4;
+    }
+    return a;
+  }
 
   // ---- morphing cluster factory ----
   function makeCluster({ count, shapes, color, size, pos }) {
@@ -144,24 +172,27 @@ if (renderer) {
   }
 
   // ---- stops (clusters + camera keyframes) ----
-  const COUNT = 9000;
+  const COUNT = 14000;
   const core = makeCluster({
-    count: COUNT, color: 0xaed4ff, size: 0.55, pos: new THREE.Vector3(0, 0, 0),
-    shapes: [sphere(COUNT, 16), spiral(COUNT, 22), torus(COUNT, 15, 5), cubeShell(COUNT, 24)],
+    count: COUNT, color: 0xaed4ff, size: 0.42, pos: new THREE.Vector3(0, 0, 0),
+    shapes: [sphere(COUNT, 16), textPoints("AK", COUNT), spiral(COUNT, 22), torus(COUNT, 15, 5), cubeShell(COUNT, 24)],
   });
 
   // camLook is offset from the cluster so the glowing mass lands on the side
   // OPPOSITE the text (left-text stops -> cluster right of frame, and vice-versa).
+  // camLook is offset from the cluster so the glow lands OPPOSITE the text.
   const STOPS = [
     { cluster: new THREE.Vector3(0, 0, 0), camPos: new THREE.Vector3(0, 4, 80), camLook: new THREE.Vector3(0, 0, 0) },
-    { cluster: new THREE.Vector3(-46, 10, -150), label: "RAZORPAY", color: 0x7cf0d0, shape: () => cubeShell(3600, 16),
+    { cluster: new THREE.Vector3(-46, 10, -150), label: "RAZORPAY", color: 0x7cf0d0, shape: () => cubeShell(4200, 16),
       camPos: new THREE.Vector3(-86, 16, -86), camLook: new THREE.Vector3(-86, 10, -150) },
-    { cluster: new THREE.Vector3(50, -10, -300), label: "PLATFORM", color: 0x8ab4ff, shape: () => torus(3600, 11, 3.2),
-      camPos: new THREE.Vector3(90, -4, -236), camLook: new THREE.Vector3(90, -10, -300) },
-    { cluster: new THREE.Vector3(-42, 16, -450), label: "PROJECTS", color: 0xc9a3ff, shape: () => sphere(3600, 11),
-      camPos: new THREE.Vector3(-82, 22, -386), camLook: new THREE.Vector3(-82, 16, -450) },
-    { cluster: new THREE.Vector3(0, 0, -600), label: "CONTACT", color: 0xffd38a, shape: () => spiral(4200, 16), hideLabel: true,
-      camPos: new THREE.Vector3(0, 20, -540), camLook: new THREE.Vector3(0, 18, -600) },
+    { cluster: new THREE.Vector3(50, -8, -290), label: "PLATFORM", color: 0x8ab4ff, shape: () => torus(4200, 11, 3.2),
+      camPos: new THREE.Vector3(90, -2, -226), camLook: new THREE.Vector3(90, -8, -290) },
+    { cluster: new THREE.Vector3(-44, 14, -430), label: "UNIQODE", color: 0xc9a3ff, shape: () => sphere(4200, 11),
+      camPos: new THREE.Vector3(-84, 20, -366), camLook: new THREE.Vector3(-84, 14, -430) },
+    { cluster: new THREE.Vector3(48, -6, -570), label: "PROJECTS", color: 0x9ad8ff, shape: () => torus(4200, 10, 3),
+      camPos: new THREE.Vector3(88, 0, -506), camLook: new THREE.Vector3(88, -6, -570) },
+    { cluster: new THREE.Vector3(0, 0, -710), label: "CONTACT", color: 0xffd38a, shape: () => spiral(5000, 16), hideLabel: true,
+      camPos: new THREE.Vector3(0, 20, -648), camLook: new THREE.Vector3(0, 16, -710) },
   ];
 
   const satellites = [];
@@ -171,7 +202,7 @@ if (renderer) {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(arr, 3));
     const pts = new THREE.Points(geo, new THREE.PointsMaterial({
-      size: 0.5, map: sprite, color: s.color, transparent: true,
+      size: 0.4, map: sprite, color: s.color, transparent: true,
       depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.95,
     }));
     pts.position.copy(s.cluster);
@@ -211,8 +242,29 @@ if (renderer) {
     scene.add(p);
     return p;
   }
-  starLayer(4000, 400, 800, 0.7, 0x6676aa);
-  starLayer(2500, 700, 800, 1.4, 0x3a466e);
+  starLayer(9000, 460, 960, 0.5, 0x6676aa);
+  starLayer(4000, 760, 960, 0.9, 0x44507a);
+  starLayer(6500, 300, 780, 0.32, 0x8793c0);
+
+  // diagonal dust bands (the sweeping fine-dust look)
+  function dustBand(n, len, thick, pos, rotZ, color, size) {
+    const g = new THREE.BufferGeometry();
+    const a = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      a[i * 3] = (Math.random() - 0.5) * len;
+      a[i * 3 + 1] = (Math.random() - 0.5) * thick;
+      a[i * 3 + 2] = (Math.random() - 0.5) * thick;
+    }
+    g.setAttribute("position", new THREE.BufferAttribute(a, 3));
+    const p = new THREE.Points(g, new THREE.PointsMaterial({
+      color, size, map: sprite, transparent: true, depthWrite: false,
+      blending: THREE.AdditiveBlending, opacity: 0.5,
+    }));
+    p.position.copy(pos); p.rotation.z = rotZ; p.rotation.y = Math.random();
+    scene.add(p);
+  }
+  dustBand(3200, 300, 26, new THREE.Vector3(12, -6, -36), 0.95, 0x5b74b4, 0.5);
+  dustBand(2800, 260, 22, new THREE.Vector3(-22, 14, -84), 0.6, 0x4a5fa0, 0.45);
 
   // ---- comet streaks ----
   const comets = [];
@@ -268,6 +320,11 @@ if (renderer) {
   function frame(now) {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
+    // pause the 3D render while the minimal résumé view is active
+    if (document.documentElement.classList.contains("minimal")) {
+      requestAnimationFrame(frame);
+      return;
+    }
     lenis.raf(now);
     if (!reduceMotion) {
       stepMorph(core, dt);

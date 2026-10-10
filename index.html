@@ -3,17 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Abhishek Kumar — Senior Frontend Engineer. A cinematic journey through the systems that payments run on." />
+    <meta name="description" content="Abhishek Kumar — Senior Frontend Engineer (React/TypeScript, Microfrontends, Design Systems). Frontend architecture for Razorpay's reconciliation platform." />
     <meta name="theme-color" content="#02030a" />
-    <title>Abhishek Kumar — The Payment Universe</title>
+    <title>Abhishek Kumar — Senior Frontend Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <!-- Critical inline CSS: prevents the flash of unstyled content before the
-         JS-injected stylesheet loads. -->
     <style>
       html, body { margin: 0; background: #02030a; }
       #scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
@@ -23,12 +21,22 @@
         font-family: "JetBrains Mono", ui-monospace, monospace;
         font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase;
       }
+      /* minimal-mode toggling (set before paint to avoid flash) */
+      html.minimal #scene, html.minimal #loader { display: none !important; }
     </style>
+    <script>
+      try { if (localStorage.getItem("viewMode") === "minimal") document.documentElement.classList.add("minimal"); } catch (e) {}
+    </script>
   </head>
   <body>
     <canvas id="scene"></canvas>
     <div id="loader"><span>entering the universe</span></div>
 
+    <button id="view-toggle" type="button" aria-pressed="false">
+      <span class="dot"></span><span class="label">Minimal view</span>
+    </button>
+
+    <!-- ============== GALAXY VIEW ============== -->
     <header class="chrome">
       <a class="brand" href="#hero">Abhishek&nbsp;Kumar</a>
       <nav>
@@ -41,17 +49,18 @@
       <!-- 0 HERO -->
       <section class="panel hero" id="hero" data-stop="0">
         <div class="content">
-          <p class="kicker">Senior Frontend Engineer · Bengaluru</p>
+          <p class="kicker">Senior Frontend Engineer · React/TypeScript · Microfrontends</p>
           <h1 class="display">The systems that<br /><i>payments run on.</i></h1>
           <p class="lede">
-            I'm Abhishek Kumar. I build the frontend and the services behind
-            India's payments — reconciliation, settlements, ledgers — at the scale
-            of millions of transactions a day.
+            I'm Abhishek Kumar — a Senior Frontend Engineer with 4+ years at
+            Razorpay, driving frontend architecture for the reconciliation
+            platform: microfrontend architecture, design-system migrations, and
+            AI-assisted developer tooling across 10+ consuming teams.
           </p>
           <ul class="metrics">
-            <li><strong>4+</strong><span>years in fintech</span></li>
-            <li><strong>Millions</strong><span>txns reconciled / day</span></li>
-            <li><strong>100K+</strong><span>users served</span></li>
+            <li><strong>4+</strong><span>years at Razorpay</span></li>
+            <li><strong>10+</strong><span>teams served</span></li>
+            <li><strong>500+</strong><span>files migrated</span></li>
           </ul>
           <div class="hero-actions">
             <a class="btn primary" href="#work">Explore the work</a>
@@ -61,64 +70,88 @@
         </div>
       </section>
 
-      <!-- 1 WORK: RECONCILIATION -->
+      <!-- 1 RAZORPAY — ARCHITECTURE -->
       <section class="panel left" id="work" data-stop="1">
         <div class="content card">
-          <p class="stop-label">01 — Razorpay · Senior Frontend Engineer</p>
-          <h2 class="display sm">Reconciliation<br />at scale.</h2>
-          <p class="body">
-            I own financial-infrastructure surfaces — reconciliation, settlements,
-            ledger, pricing and risk. Microfrontends, state, API contracts, rollout
-            safety, and the dashboards that keep millions of records in agreement.
-          </p>
-          <ul class="metrics">
-            <li><strong>50%</strong><span>less manual recon time</span></li>
-            <li><strong>Millions</strong><span>records / day</span></li>
+          <p class="stop-label">01 — Razorpay · Senior Frontend Engineer · Jul 2024 – Present</p>
+          <h2 class="display sm">Reconciliation,<br />re-architected.</h2>
+          <ul class="points">
+            <li>Architected the <b>Recon-SaaS frontend</b> from the ground up as a microfrontend platform with independent per-surface build and deployment — cutting build-to-production time ~50% and unblocking parallel development.</li>
+            <li>Built a <b>case-management system with RBAC</b> — maker-checker approvals, scroll-synced split-screen diff, and virtualized 10K+ record grids — cutting manual reconciliation effort by 20%.</li>
+            <li>Shipped the <b>FinOps reconciliation dashboard 0→1</b> (manual & 3-way matching, escrow tagging, report generation) with full unit + Playwright E2E coverage.</li>
           </ul>
-          <ul class="tags"><li>React</li><li>TypeScript</li><li>Microfrontends</li><li>Zustand</li><li>AG&nbsp;Grid</li></ul>
+          <ul class="metrics">
+            <li><strong>~50%</strong><span>build-to-prod time ↓</span></li>
+            <li><strong>20%</strong><span>less manual recon</span></li>
+            <li><strong>10K+</strong><span>record grids</span></li>
+          </ul>
+          <ul class="tags"><li>React</li><li>TypeScript</li><li>Microfrontends</li><li>Module Federation</li><li>Zustand</li><li>AG&nbsp;Grid</li></ul>
         </div>
       </section>
 
-      <!-- 2 PLATFORM -->
+      <!-- 2 RAZORPAY — PLATFORM & LEADERSHIP -->
       <section class="panel right" data-stop="2">
         <div class="content card">
-          <p class="stop-label">02 — Platform &amp; Performance</p>
-          <h2 class="display sm">Design systems,<br />moving fast.</h2>
-          <p class="body">
-            Led an infrastructure-level design-system migration across hundreds of
-            surfaces, and earlier ran high-traffic marketing &amp; product web at
-            scale — fast, accessible, and reliable.
-          </p>
-          <ul class="metrics">
-            <li><strong>20%</strong><span>smaller bundles</span></li>
-            <li><strong>10+</strong><span>teams unblocked</span></li>
-            <li><strong>99.9%</strong><span>uptime</span></li>
+          <p class="stop-label">02 — Razorpay · Platform &amp; Leadership</p>
+          <h2 class="display sm">Design systems,<br />AI tooling, direction.</h2>
+          <ul class="points">
+            <li>Led the <b>Blade v12 design-system migration</b> across a live 500+ file admin app with no feature freeze — codemods for mechanical rewrites, hand-resolved ambiguous APIs — shipping a 20% smaller bundle with zero teams blocked.</li>
+            <li>Built internal <b>AI developer tooling</b>: an MCP-server agent platform automating reconciliation-workspace onboarding and incident triage — onboarding from <b>7 days to 30 minutes</b>.</li>
+            <li>Set frontend direction for the recon platform: authored the design docs behind its two largest re-architectures, primary on-call for frontend incidents, and mentor 4 engineers across two pods.</li>
           </ul>
-          <ul class="tags"><li>Design Systems</li><li>Module Federation</li><li>Performance</li><li>Core Web Vitals</li></ul>
+          <ul class="metrics">
+            <li><strong>20%</strong><span>smaller bundle</span></li>
+            <li><strong>7d → 30m</strong><span>onboarding</span></li>
+            <li><strong>4</strong><span>engineers mentored</span></li>
+          </ul>
+          <ul class="tags"><li>Design Systems</li><li>Blade v12</li><li>MCP / AI tooling</li><li>Codemods</li><li>On-call</li></ul>
         </div>
       </section>
 
-      <!-- 3 PROJECTS -->
-      <section class="panel left" id="projects" data-stop="3">
+      <!-- 3 UNIQODE -->
+      <section class="panel left" data-stop="3">
         <div class="content card">
-          <p class="stop-label">03 — Projects</p>
-          <h2 class="display sm">Things I've<br />built.</h2>
-          <p class="body">
-            <b>MoneyWise</b> — a full-stack monorepo of micro-frontend finance apps
-            (OCR/PDF parsing, queues, E2E).
-            <b>Darpan</b> — WebRTC peer-to-peer video chat.
-            <b>Ecommerce</b> — React · Node · Stripe.
-          </p>
-          <ul class="tags"><li>React</li><li>Fastify</li><li>PostgreSQL</li><li>Redis</li><li>WebRTC</li></ul>
+          <p class="stop-label">03 — Uniqode (Beaconstac) · Frontend Developer · Aug 2022 – Jul 2024</p>
+          <h2 class="display sm">Design system &amp;<br />web performance.</h2>
+          <ul class="points">
+            <li>Built the <b>Ohana Design System</b> with the design team — cutting design inconsistencies by 90% and accelerating feature implementation across product teams.</li>
+            <li>Migrated legacy flows (QR generator, schedule-demo, pricing) to <b>Next.js</b> with Datadog-backed testing — reducing production breakage by 60%.</li>
+            <li>Improved <b>Core Web Vitals</b> (LCP, CLS, FCP) across surfaces serving 100K+ monthly visitors; contributed to the Beaconstac→Uniqode rebrand and hardened CSP against XSS.</li>
+          </ul>
+          <ul class="metrics">
+            <li><strong>90%</strong><span>fewer design inconsistencies</span></li>
+            <li><strong>60%</strong><span>less prod breakage</span></li>
+            <li><strong>100K+</strong><span>monthly visitors</span></li>
+          </ul>
+          <ul class="tags"><li>React</li><li>Next.js</li><li>Design Systems</li><li>SCSS</li><li>Datadog</li><li>Core Web Vitals</li></ul>
         </div>
       </section>
 
-      <!-- 4 CONTACT -->
-      <section class="panel center-panel" id="contact" data-stop="4">
+      <!-- 4 PROJECTS -->
+      <section class="panel right" id="projects" data-stop="4">
+        <div class="content card">
+          <p class="stop-label">04 — Projects</p>
+          <h2 class="display sm">MoneyWise —<br />a frontend platform.</h2>
+          <ul class="points">
+            <li>Authored a token-based design system (<b>@mw/ui</b>) and a frontend observability package (error reporting, web-vitals RUM → Grafana) adopted by <b>6 independently deployed microfrontends across 61 routes</b> behind an nginx host shell.</li>
+            <li>Ran performance as a system: CI bundle budgets with Lighthouse audits per deploy, offline-first flows (service-worker cache, offline mutation queue), and a feature-flag SDK with percentage rollouts and sticky bucketing.</li>
+          </ul>
+          <ul class="metrics">
+            <li><strong>6</strong><span>microfrontends</span></li>
+            <li><strong>61</strong><span>routes</span></li>
+            <li><strong>Offline</strong><span>-first</span></li>
+          </ul>
+          <ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li><li>Kubernetes</li></ul>
+        </div>
+      </section>
+
+      <!-- 5 CONTACT -->
+      <section class="panel center-panel" id="contact" data-stop="5">
         <div class="content">
-          <p class="stop-label">04 — Let's talk</p>
+          <p class="stop-label">05 — Let's talk</p>
           <h2 class="display">One connected<br /><i>system.</i></h2>
-          <p class="body center">Open to senior frontend and full-stack roles.</p>
+          <p class="body center">Open to senior frontend &amp; frontend-platform roles.</p>
+          <p class="recognition">B.Tech CSE, Bakhtiyarpur College of Engineering · CGPA 8.25 &nbsp;·&nbsp; Tesla Award nomination (Blade v12) · 4th of 200+ teams, Razorpay Hackathon</p>
           <div class="links">
             <a href="mailto:abhishek022kk@gmail.com">Email</a>
             <a href="https://www.linkedin.com/in/abhishek0810/" target="_blank" rel="noopener">LinkedIn</a>
@@ -130,6 +163,105 @@
       </section>
     </main>
 
+    <!-- ============== MINIMAL VIEW ============== -->
+    <main id="minimal">
+      <div class="m-wrap">
+        <header class="m-head">
+          <h1>Abhishek Kumar</h1>
+          <p class="m-title">Senior Frontend Engineer · React/TypeScript · Microfrontends · Design Systems</p>
+          <p class="m-contact">
+            <a href="mailto:abhishek022kk@gmail.com">abhishek022kk@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/abhishek0810/" target="_blank" rel="noopener">linkedin.com/in/abhishek0810</a> ·
+            <a href="https://github.com/abhishekkumar08" target="_blank" rel="noopener">github.com/abhishekkumar08</a> ·
+            <a href="/abhishek-kumar-resume.pdf" target="_blank" rel="noopener">Résumé PDF</a>
+          </p>
+        </header>
+
+        <section class="m-sec">
+          <h2>Summary</h2>
+          <p>Senior Frontend Engineer with 4+ years at Razorpay driving frontend architecture for the reconciliation platform: microfrontend architecture, design-system migrations, and AI-assisted developer tooling across 10+ consuming teams. Strong in performance, accessibility, testing, and frontend platform engineering, with depth in the payments domain.</p>
+        </section>
+
+        <section class="m-sec">
+          <h2>Experience</h2>
+          <div class="m-job">
+            <div class="m-job-head"><h3>Senior Frontend Engineer · Razorpay</h3><span>Jul 2024 – Present</span></div>
+            <p class="m-stack">React · TypeScript · Microfrontends · Module Federation · Zustand · React Query · AG Grid</p>
+            <ul>
+              <li>Architected the Recon-SaaS frontend from the ground up as a microfrontend platform with independent per-surface build and deployment, cutting build-to-production time ~50% and unblocking parallel development.</li>
+              <li>Led the Blade v12 design-system migration across a live 500+ file admin app with no feature freeze — codemods for mechanical rewrites, hand-resolved ambiguous APIs — shipping a 20% smaller bundle with zero teams blocked.</li>
+              <li>Built a case-management system with RBAC (maker-checker approvals, scroll-synced split-screen diff, virtualized 10K+ record grids) that cut manual reconciliation effort by 20%.</li>
+              <li>Built the FinOps reconciliation dashboard 0→1 (manual & 3-way matching, escrow tagging, report generation) and a merchant-dashboard microfrontend for international payments, settlements and invoicing with React Query and full unit + Playwright E2E coverage.</li>
+              <li>Built internal AI developer tooling — an MCP-server agent platform automating reconciliation-workspace onboarding and incident triage, cutting onboarding from 7 days to 30 minutes.</li>
+              <li>Set frontend direction for the recon platform: authored the design docs behind its two largest re-architectures, primary on-call for frontend incident response, and mentor 4 engineers across two pods.</li>
+            </ul>
+          </div>
+          <div class="m-job">
+            <div class="m-job-head"><h3>Frontend Developer · Uniqode (formerly Beaconstac)</h3><span>Aug 2022 – Jul 2024</span></div>
+            <p class="m-stack">React · Next.js · Design Systems · SCSS · Datadog · Core Web Vitals</p>
+            <ul>
+              <li>Built the Ohana Design System with the design team, cutting design inconsistencies by 90% and accelerating feature implementation across product teams.</li>
+              <li>Migrated legacy flows (QR code generator, schedule-demo, pricing) to Next.js with comprehensive Datadog-backed testing, reducing production breakage by 60%.</li>
+              <li>Improved Core Web Vitals (LCP, CLS, FCP) across product surfaces serving 100K+ monthly visitors; contributed to the Beaconstac→Uniqode rebrand and hardened Content Security Policy against XSS.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="m-sec">
+          <h2>Projects</h2>
+          <div class="m-job">
+            <div class="m-job-head"><h3>MoneyWise — Frontend Platform for a Personal Finance Suite</h3><span>React · TypeScript · Vite · Kubernetes</span></div>
+            <ul>
+              <li>Authored a token-based design system (@mw/ui) and a frontend observability package (error reporting, web-vitals RUM to Grafana) adopted by 6 independently deployed microfrontends across 61 routes behind an nginx host shell.</li>
+              <li>Ran performance as a system: CI bundle budgets with Lighthouse audits per deploy, offline-first flows (service-worker cache, offline mutation queue), and a feature-flag SDK with percentage rollouts and sticky bucketing.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="m-sec">
+          <h2>Technical Skills</h2>
+          <dl class="m-skills">
+            <dt>Languages</dt><dd>TypeScript, JavaScript (ES6+), HTML5, CSS3, SCSS, SQL</dd>
+            <dt>Frameworks &amp; Libraries</dt><dd>React.js, Next.js, Redux Toolkit, React Query, Zustand, Tailwind CSS, Storybook, AG Grid, Recharts, Node.js, Jest</dd>
+            <dt>Frontend Platform</dt><dd>Microfrontends, Module Federation, Design Systems, Design Tokens, Nx / Turborepo, Webpack, Vite, Gulp, WebSockets, Service Workers, Offline-First, Feature Flags</dd>
+            <dt>Testing &amp; Quality</dt><dd>Jest, React Testing Library, Playwright, Axe, k6, Visual Regression Testing, CI coverage gates</dd>
+            <dt>Performance &amp; A11y</dt><dd>Core Web Vitals, RUM, Lighthouse CI, Performance Budgets, code splitting, WCAG, SEO</dd>
+            <dt>Tooling &amp; DevOps</dt><dd>Docker, Kubernetes, GitHub Actions, CI/CD, Prometheus, Grafana, AI/MCP tooling</dd>
+          </dl>
+        </section>
+
+        <section class="m-sec">
+          <h2>Education &amp; Recognition</h2>
+          <div class="m-job-head"><h3>B.Tech, Computer Science Engineering — Bakhtiyarpur College of Engineering</h3><span>2018 – 2022 · CGPA 8.25</span></div>
+          <p class="m-rec">Tesla Award nomination for the Blade v12 migration · 4th of 200+ teams in a Razorpay Hackathon.</p>
+        </section>
+
+        <footer class="m-foot">© <span id="yr2"></span> Abhishek Kumar</footer>
+      </div>
+    </main>
+
     <script type="module" src="/src/main.js"></script>
+    <script>
+      // View toggle (works even if WebGL / main.js is unavailable)
+      (function () {
+        const btn = document.getElementById("view-toggle");
+        const label = btn.querySelector(".label");
+        const root = document.documentElement;
+        function sync() {
+          const minimal = root.classList.contains("minimal");
+          label.textContent = minimal ? "Galaxy view" : "Minimal view";
+          btn.setAttribute("aria-pressed", String(minimal));
+        }
+        sync();
+        btn.addEventListener("click", () => {
+          root.classList.toggle("minimal");
+          try { localStorage.setItem("viewMode", root.classList.contains("minimal") ? "minimal" : "galaxy"); } catch (e) {}
+          sync();
+          window.scrollTo(0, 0);
+        });
+        const y = new Date().getFullYear();
+        const y2 = document.getElementById("yr2"); if (y2) y2.textContent = y;
+      })();
+    </script>
   </body>
 </html>
