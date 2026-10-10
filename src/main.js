@@ -287,7 +287,14 @@ if (renderer) {
 
   // ---- scroll (Lenis) -> camera progress ----
   let progress = 0;
-  const lenis = new Lenis({ smoothWheel: !reduceMotion, lerp: 0.08, wheelMultiplier: 1 });
+  const lenis = new Lenis({
+    smoothWheel: !reduceMotion,
+    lerp: 0.08,
+    wheelMultiplier: 1,
+    // let the minimal résumé view scroll natively (Lenis ignores it)
+    prevent: () => document.documentElement.classList.contains("minimal"),
+  });
+  window.__lenis = lenis;
   lenis.on("scroll", (e) => { progress = e.progress || 0; });
 
   const smooth = (f) => f * f * (3 - 2 * f);

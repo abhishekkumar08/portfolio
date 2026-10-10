@@ -12,17 +12,25 @@
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Critical inline CSS: covers the flash of unstyled content (both views)
+         until the JS-injected stylesheet loads. -->
     <style>
       html, body { margin: 0; background: #02030a; }
+      html.minimal, html.minimal body { background: #06080f; }
       #scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+      html.minimal #scene { display: none; }
+      #minimal { display: none; }
+      html.minimal #minimal { display: block; }
+      html.minimal #scroll, html.minimal .chrome { display: none; }
       #loader {
-        position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+        position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
         background: #02030a; color: #98a2c4;
         font-family: "JetBrains Mono", ui-monospace, monospace;
         font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase;
       }
-      /* minimal-mode toggling (set before paint to avoid flash) */
-      html.minimal #scene, html.minimal #loader { display: none !important; }
+      html.minimal #loader { background: #06080f; }
+      #loader.hidden { opacity: 0; pointer-events: none; transition: opacity 0.6s ease; }
     </style>
     <script>
       try { if (localStorage.getItem("viewMode") === "minimal") document.documentElement.classList.add("minimal"); } catch (e) {}
@@ -41,7 +49,7 @@
       <a class="brand" href="#hero">Abhishek&nbsp;Kumar</a>
       <nav>
         <a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-        <a class="nav-cta" href="/abhishek-kumar-resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="nav-cta" href="https://drive.google.com/drive/folders/1jy70ztwdU0paYU9L3IKfmKhybrhtA5ot?usp=sharing" target="_blank" rel="noopener">Résumé</a>
       </nav>
     </header>
 
@@ -64,7 +72,7 @@
           </ul>
           <div class="hero-actions">
             <a class="btn primary" href="#work">Explore the work</a>
-            <a class="btn ghost" href="/abhishek-kumar-resume.pdf" target="_blank" rel="noopener">Résumé</a>
+            <a class="btn ghost" href="https://drive.google.com/drive/folders/1jy70ztwdU0paYU9L3IKfmKhybrhtA5ot?usp=sharing" target="_blank" rel="noopener">Résumé</a>
           </div>
           <p class="scroll-hint">scroll to travel ↓</p>
         </div>
@@ -156,7 +164,7 @@
             <a href="mailto:abhishek022kk@gmail.com">Email</a>
             <a href="https://www.linkedin.com/in/abhishek0810/" target="_blank" rel="noopener">LinkedIn</a>
             <a href="https://github.com/abhishekkumar08" target="_blank" rel="noopener">GitHub</a>
-            <a href="/abhishek-kumar-resume.pdf" target="_blank" rel="noopener">Résumé</a>
+            <a href="https://drive.google.com/drive/folders/1jy70ztwdU0paYU9L3IKfmKhybrhtA5ot?usp=sharing" target="_blank" rel="noopener">Résumé</a>
           </div>
           <p class="foot">© <span id="yr"></span> Abhishek Kumar · built with Three.js</p>
         </div>
@@ -173,7 +181,7 @@
             <a href="mailto:abhishek022kk@gmail.com">abhishek022kk@gmail.com</a> ·
             <a href="https://www.linkedin.com/in/abhishek0810/" target="_blank" rel="noopener">linkedin.com/in/abhishek0810</a> ·
             <a href="https://github.com/abhishekkumar08" target="_blank" rel="noopener">github.com/abhishekkumar08</a> ·
-            <a href="/abhishek-kumar-resume.pdf" target="_blank" rel="noopener">Résumé PDF</a>
+            <a href="https://drive.google.com/drive/folders/1jy70ztwdU0paYU9L3IKfmKhybrhtA5ot?usp=sharing" target="_blank" rel="noopener">Résumé PDF</a>
           </p>
         </header>
 
@@ -255,12 +263,20 @@
         sync();
         btn.addEventListener("click", () => {
           root.classList.toggle("minimal");
-          try { localStorage.setItem("viewMode", root.classList.contains("minimal") ? "minimal" : "galaxy"); } catch (e) {}
+          const minimal = root.classList.contains("minimal");
+          try { localStorage.setItem("viewMode", minimal ? "minimal" : "galaxy"); } catch (e) {}
           sync();
           window.scrollTo(0, 0);
+          if (window.__lenis) {
+            try { window.__lenis.scrollTo(0, { immediate: true }); window.__lenis.resize(); } catch (e) {}
+          }
         });
-        const y = new Date().getFullYear();
-        const y2 = document.getElementById("yr2"); if (y2) y2.textContent = y;
+        // Reliable loader hide, independent of WebGL / main.js
+        function hideLoader() { const l = document.getElementById("loader"); if (l) l.classList.add("hidden"); }
+        if (document.readyState === "complete") setTimeout(hideLoader, 200);
+        else window.addEventListener("load", () => setTimeout(hideLoader, 200));
+        setTimeout(hideLoader, 3000);
+        const y2 = document.getElementById("yr2"); if (y2) y2.textContent = new Date().getFullYear();
       })();
     </script>
   </body>
