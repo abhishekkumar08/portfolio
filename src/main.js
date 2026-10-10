@@ -123,19 +123,23 @@ if (renderer) {
   }
 
   // ---- label sprite ----
-  function labelSprite(txt, color) {
+  function labelSprite(txt, tint) {
     const c = document.createElement("canvas");
-    c.width = 1024; c.height = 128;
+    c.width = 1024; c.height = 180;
     const x = c.getContext("2d");
-    x.font = '500 56px "JetBrains Mono", monospace';
-    x.fillStyle = color;
-    x.textAlign = "center";
-    x.textBaseline = "middle";
-    x.globalAlpha = 0.92;
-    x.fillText(txt, 512, 64);
+    const w = txt.length * 30 + 120, h = 96, px = (1024 - w) / 2, py = (180 - h) / 2, r = 48;
+    const rr = (X, Y, W, H, R) => { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); };
+    // dark chip for contrast against the bloom
+    rr(px, py, w, h, r); x.fillStyle = "rgba(4,7,16,0.72)"; x.fill();
+    x.lineWidth = 2.5; x.strokeStyle = tint || "#7cc6ff"; x.globalAlpha = 0.5; x.stroke(); x.globalAlpha = 1;
+    // small tint dot
+    x.beginPath(); x.arc(px + 34, 90, 7, 0, 7); x.fillStyle = tint || "#7cc6ff"; x.fill();
+    x.font = '500 42px "JetBrains Mono", monospace';
+    x.fillStyle = "#aec2e6"; x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillText(txt, 512 + 18, 92);
     const t = new THREE.CanvasTexture(c);
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false }));
-    sp.scale.set(40, 5, 1);
+    sp.scale.set(46, 8.1, 1);
     return sp;
   }
 
@@ -170,8 +174,8 @@ if (renderer) {
     }));
     pts.position.copy(s.cluster);
     scene.add(pts);
-    const lab = labelSprite(s.label, "#dbe6ff");
-    lab.position.copy(s.cluster).add(new THREE.Vector3(0, 22, 0));
+    const lab = labelSprite(s.label, "#" + new THREE.Color(s.color).getHexString());
+    lab.position.copy(s.cluster).add(new THREE.Vector3(0, 24, 0));
     scene.add(lab);
     satellites.push(pts);
   });
@@ -221,7 +225,7 @@ if (renderer) {
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth, window.innerHeight),
-    1.15, 0.65, 0.0
+    0.85, 0.6, 0.2
   );
   composer.addPass(bloom);
 

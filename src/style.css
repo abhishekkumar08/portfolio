@@ -125,20 +125,45 @@ body {
   font-size: clamp(42px, 8vw, 104px);
   line-height: 1.02;
   letter-spacing: -0.01em;
+  text-shadow: 0 2px 30px rgba(2, 3, 10, 0.7), 0 0 2px rgba(2, 3, 10, 0.5);
 }
 .display.sm { font-size: clamp(36px, 6vw, 76px); }
 .display i { font-style: italic; color: var(--accent); }
+
+/* Hero headline — warm gradient for contrast against the cool blue core */
+.hero .display,
+.hero .display i {
+  background: linear-gradient(176deg, #ffffff 0%, #ffe7c2 52%, #ffcf8c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+/* readability scrim behind centered hero / contact copy */
+.panel.hero::before,
+.panel.center-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(58% 42% at 50% 46%, rgba(2, 3, 10, 0.8), rgba(2, 3, 10, 0) 72%);
+}
 .lede {
   margin-top: 26px;
   font-size: clamp(16px, 1.7vw, 19px);
   line-height: 1.6;
   color: var(--muted);
+  text-shadow: 0 1px 16px rgba(2, 3, 10, 0.85);
 }
 .body {
   margin-top: 22px;
   font-size: clamp(15px, 1.5vw, 17px);
   line-height: 1.65;
   color: var(--muted);
+  text-shadow: 0 1px 16px rgba(2, 3, 10, 0.85);
 }
 .body.center { margin-inline: auto; }
 .body b { color: var(--text); font-weight: 600; }
