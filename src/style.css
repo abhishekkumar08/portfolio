@@ -152,9 +152,9 @@ body {
   background: radial-gradient(58% 42% at 50% 46%, rgba(2, 3, 10, 0.8), rgba(2, 3, 10, 0) 72%);
 }
 .lede {
-  margin-top: 26px;
-  font-size: clamp(16px, 1.7vw, 19px);
-  line-height: 1.6;
+  margin-top: 28px;
+  font-size: clamp(18px, 2.1vw, 24px);
+  line-height: 1.55;
   color: var(--muted);
   text-shadow: 0 1px 16px rgba(2, 3, 10, 0.85);
 }
