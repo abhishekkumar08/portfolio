@@ -6,6 +6,7 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import Lenis from "lenis";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
 document.getElementById("yr").textContent = new Date().getFullYear();
 
 const canvas = document.getElementById("scene");
@@ -17,7 +18,7 @@ try {
 }
 
 if (renderer) {
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
 
   const scene = new THREE.Scene();
@@ -172,7 +173,7 @@ if (renderer) {
   }
 
   // ---- stops (clusters + camera keyframes) ----
-  const COUNT = 14000;
+  const COUNT = isMobile ? 6000 : 14000;
   const core = makeCluster({
     count: COUNT, color: 0xaed4ff, size: 0.42, pos: new THREE.Vector3(0, 0, 0),
     shapes: [sphere(COUNT, 16), textPoints("AK", COUNT), spiral(COUNT, 22), torus(COUNT, 15, 5), cubeShell(COUNT, 24)],
@@ -181,17 +182,18 @@ if (renderer) {
   // camLook is offset from the cluster so the glowing mass lands on the side
   // OPPOSITE the text (left-text stops -> cluster right of frame, and vice-versa).
   // camLook is offset from the cluster so the glow lands OPPOSITE the text.
+  const SAT = isMobile ? 1800 : 4200;
   const STOPS = [
     { cluster: new THREE.Vector3(0, 0, 0), camPos: new THREE.Vector3(0, 4, 80), camLook: new THREE.Vector3(0, 0, 0) },
-    { cluster: new THREE.Vector3(-46, 10, -150), label: "RAZORPAY", color: 0x7cf0d0, shape: () => cubeShell(4200, 16),
+    { cluster: new THREE.Vector3(-46, 10, -150), label: "RAZORPAY", color: 0x7cf0d0, shape: () => cubeShell(SAT, 16),
       camPos: new THREE.Vector3(-86, 16, -86), camLook: new THREE.Vector3(-86, 10, -150) },
-    { cluster: new THREE.Vector3(50, -8, -290), label: "PLATFORM", color: 0x8ab4ff, shape: () => torus(4200, 11, 3.2),
+    { cluster: new THREE.Vector3(50, -8, -290), label: "PLATFORM", color: 0x8ab4ff, shape: () => torus(SAT, 11, 3.2),
       camPos: new THREE.Vector3(90, -2, -226), camLook: new THREE.Vector3(90, -8, -290) },
-    { cluster: new THREE.Vector3(-44, 14, -430), label: "UNIQODE", color: 0xc9a3ff, shape: () => sphere(4200, 11),
+    { cluster: new THREE.Vector3(-44, 14, -430), label: "UNIQODE", color: 0xc9a3ff, shape: () => sphere(SAT, 11),
       camPos: new THREE.Vector3(-84, 20, -366), camLook: new THREE.Vector3(-84, 14, -430) },
-    { cluster: new THREE.Vector3(48, -6, -570), label: "PROJECTS", color: 0x9ad8ff, shape: () => torus(4200, 10, 3),
+    { cluster: new THREE.Vector3(48, -6, -570), label: "PROJECTS", color: 0x9ad8ff, shape: () => torus(SAT, 10, 3),
       camPos: new THREE.Vector3(88, 0, -506), camLook: new THREE.Vector3(88, -6, -570) },
-    { cluster: new THREE.Vector3(0, 0, -710), label: "CONTACT", color: 0xffd38a, shape: () => spiral(5000, 16), hideLabel: true,
+    { cluster: new THREE.Vector3(0, 0, -710), label: "CONTACT", color: 0xffd38a, shape: () => spiral(isMobile ? 2400 : 5000, 16), hideLabel: true,
       camPos: new THREE.Vector3(0, 20, -648), camLook: new THREE.Vector3(0, 16, -710) },
   ];
 
@@ -242,9 +244,9 @@ if (renderer) {
     scene.add(p);
     return p;
   }
-  starLayer(9000, 460, 960, 0.5, 0x6676aa);
-  starLayer(4000, 760, 960, 0.9, 0x44507a);
-  starLayer(6500, 300, 780, 0.32, 0x8793c0);
+  starLayer(isMobile ? 3500 : 9000, 460, 960, 0.5, 0x6676aa);
+  starLayer(isMobile ? 1500 : 4000, 760, 960, 0.9, 0x44507a);
+  starLayer(isMobile ? 2500 : 6500, 300, 780, 0.32, 0x8793c0);
 
   // diagonal dust bands (the sweeping fine-dust look)
   function dustBand(n, len, thick, pos, rotZ, color, size) {
@@ -263,8 +265,8 @@ if (renderer) {
     p.position.copy(pos); p.rotation.z = rotZ; p.rotation.y = Math.random();
     scene.add(p);
   }
-  dustBand(3200, 300, 26, new THREE.Vector3(12, -6, -36), 0.95, 0x5b74b4, 0.5);
-  dustBand(2800, 260, 22, new THREE.Vector3(-22, 14, -84), 0.6, 0x4a5fa0, 0.45);
+  dustBand(isMobile ? 1200 : 3200, 300, 26, new THREE.Vector3(12, -6, -36), 0.95, 0x5b74b4, 0.5);
+  dustBand(isMobile ? 1000 : 2800, 260, 22, new THREE.Vector3(-22, 14, -84), 0.6, 0x4a5fa0, 0.45);
 
   // ---- comet streaks ----
   const comets = [];
@@ -281,7 +283,7 @@ if (renderer) {
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth, window.innerHeight),
-    0.5, 0.55, 0.22
+    isMobile ? 0.42 : 0.5, 0.55, 0.22
   );
   composer.addPass(bloom);
 

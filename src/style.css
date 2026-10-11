@@ -282,10 +282,25 @@ body {
 }
 
 @media (max-width: 720px) {
-  .chrome nav { display: none; }
-  .panel { padding: 12vh 7vw; }
+  .chrome { padding: 15px 5vw; }
+  .chrome nav { gap: 14px; }
+  .chrome nav a:not(.nav-cta) { display: none; } /* keep the Résumé CTA reachable */
+  .panel { padding: 13vh 5vw; }
   .panel.right { align-items: flex-start; text-align: left; }
   .panel.right .tags { justify-content: flex-start; }
+  .content, .hero .content, .center-panel .content { max-width: 100%; }
+  .content.card { max-width: 100%; padding: 24px 22px; border-radius: 18px; }
+  .kicker, .stop-label { font-size: 11px; margin-bottom: 16px; letter-spacing: 0.16em; }
+  .display { font-size: clamp(34px, 9.5vw, 60px); }
+  .display.sm { font-size: clamp(29px, 8.5vw, 46px); }
+  .lede { font-size: clamp(16px, 4.3vw, 20px); margin-top: 20px; }
+  .metrics { gap: 16px 22px; margin-top: 22px; }
+  .metrics strong { font-size: clamp(24px, 7vw, 34px); }
+  .metrics span { font-size: 11px; }
+  .points { gap: 11px; margin-top: 18px; }
+  .points li { font-size: 14px; padding-left: 18px; }
+  .tags { margin-top: 20px; }
+  .btn { padding: 11px 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -362,5 +377,7 @@ html.minimal, html.minimal body { background: #06080f; }
 @media (max-width: 620px) {
   .m-skills { grid-template-columns: 1fr; gap: 2px 0; }
   .m-skills dd { margin-bottom: 12px; }
-  #view-toggle { right: 14px; bottom: 14px; }
+  .m-wrap { padding: 64px 20px 96px; }
+  .m-job-head span { white-space: normal; }
+  #view-toggle { right: 14px; bottom: 14px; padding: 9px 14px; font-size: 12px; }
 }
