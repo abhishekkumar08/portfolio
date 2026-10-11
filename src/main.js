@@ -217,15 +217,54 @@ if (renderer) {
     satellites.push(pts);
   });
 
-  // ---- orbital rings around core ----
-  for (let i = 0; i < 6; i++) {
-    const r = 26 + i * 10;
-    const g = new THREE.RingGeometry(r, r + 0.08, 160);
-    const m = new THREE.MeshBasicMaterial({ color: 0x2b3a6b, side: THREE.DoubleSide, transparent: true, opacity: 0.45 });
-    const ring = new THREE.Mesh(g, m);
-    ring.rotation.x = Math.PI / 2 + (i - 2.5) * 0.1;
-    ring.rotation.z = i * 0.2;
-    scene.add(ring);
+  // ---- orbital map: concentric rings + radial scan-lines (radar), tilted ----
+  const mapGroup = new THREE.Group();
+  mapGroup.rotation.x = Math.PI / 2 - 0.34;
+  scene.add(mapGroup);
+  for (let i = 0; i < 9; i++) {
+    const r = 22 + i * 7.5;
+    const g = new THREE.RingGeometry(r, r + 0.05, 220);
+    const m = new THREE.MeshBasicMaterial({ color: 0x2c3d72, side: THREE.DoubleSide, transparent: true, opacity: 0.28 });
+    mapGroup.add(new THREE.Mesh(g, m));
+  }
+  {
+    const spokes = 48, inner = 20, outer = 88, pos = [];
+    for (let i = 0; i < spokes; i++) {
+      const a = (i / spokes) * Math.PI * 2;
+      pos.push(Math.cos(a) * inner, Math.sin(a) * inner, 0, Math.cos(a) * outer, Math.sin(a) * outer, 0);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    mapGroup.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x24345f, transparent: true, opacity: 0.2 })));
+  }
+
+  // ---- scattered micro-structures ("minute things") ----
+  const microGroup = new THREE.Group();
+  scene.add(microGroup);
+  const spinners = [];
+  const palette = [0xffffff, 0x9fc6ff, 0x6ad0ff, 0xbcd3ff, 0x7cf0d0, 0xc9a3ff];
+  function microCluster(kind, color, size) {
+    const n = isMobile ? 90 : 170;
+    const arr = kind === 0 ? sphere(n, size) : kind === 1 ? torus(n, size, size * 0.3) : cubeShell(n, size * 1.6);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(arr, 3));
+    return new THREE.Points(g, new THREE.PointsMaterial({
+      size: 0.3, map: sprite, color, transparent: true, depthWrite: false,
+      blending: THREE.AdditiveBlending, opacity: 0.9,
+    }));
+  }
+  function wireBox(size, color) {
+    const geo = new THREE.EdgesGeometry(new THREE.BoxGeometry(size, size, size));
+    return new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.32 }));
+  }
+  const MICRO = isMobile ? 14 : 32;
+  for (let i = 0; i < MICRO; i++) {
+    const color = palette[(Math.random() * palette.length) | 0];
+    const obj = Math.random() < 0.45 ? wireBox(rand(2, 5), color) : microCluster((Math.random() * 3) | 0, color, rand(2, 4));
+    obj.position.set(rand(-120, 120), rand(-55, 55), rand(60, -760));
+    obj.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+    microGroup.add(obj);
+    spinners.push({ o: obj, sx: rand(-0.25, 0.25), sy: rand(-0.25, 0.25) });
   }
 
   // ---- starfields (two depths) ----
@@ -246,7 +285,7 @@ if (renderer) {
   }
   starLayer(isMobile ? 3500 : 9000, 460, 960, 0.5, 0x6676aa);
   starLayer(isMobile ? 1500 : 4000, 760, 960, 0.9, 0x44507a);
-  starLayer(isMobile ? 2500 : 6500, 300, 780, 0.32, 0x8793c0);
+  const twinkle = starLayer(isMobile ? 2500 : 6500, 300, 780, 0.32, 0x8793c0);
 
   // diagonal dust bands (the sweeping fine-dust look)
   function dustBand(n, len, thick, pos, rotZ, color, size) {
@@ -339,6 +378,10 @@ if (renderer) {
       stepMorph(core, dt);
       core.pts.rotation.y += dt * 0.035;
       satellites.forEach((p, k) => { p.rotation.y += dt * (0.12 + k * 0.02); p.rotation.x += dt * 0.03; });
+      microGroup.rotation.y += dt * 0.012;
+      mapGroup.rotation.z += dt * 0.012;
+      spinners.forEach((s) => { s.o.rotation.x += dt * s.sx; s.o.rotation.y += dt * s.sy; });
+      twinkle.material.opacity = 0.5 + Math.sin(now * 0.0014) * 0.28;
       comets.forEach((c) => {
         c.ang += c.sp;
         const arr = c.g.attributes.position.array;
