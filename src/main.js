@@ -4,6 +4,7 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import Lenis from "lenis";
+import { createPlanet, applyHover, planetUniforms } from "./planets.js";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
@@ -179,42 +180,41 @@ if (renderer) {
     shapes: [sphere(COUNT, 16), textPoints("AK", COUNT), spiral(COUNT, 22), torus(COUNT, 15, 5), cubeShell(COUNT, 24)],
   });
 
-  // camLook is offset from the cluster so the glowing mass lands on the side
-  // OPPOSITE the text (left-text stops -> cluster right of frame, and vice-versa).
-  // camLook is offset from the cluster so the glow lands OPPOSITE the text.
-  const SAT = isMobile ? 1800 : 4200;
+  // The cluster particles react to the cursor (scatter + brighten), same as the planets.
+  applyHover(core.pts.material, 8);
+
+  // camLook is offset from the planet so it lands on the side OPPOSITE the text
+  // (left-text stops -> planet right of frame, and vice-versa).
   const STOPS = [
     { cluster: new THREE.Vector3(0, 0, 0), camPos: new THREE.Vector3(0, 4, 80), camLook: new THREE.Vector3(0, 0, 0) },
-    { cluster: new THREE.Vector3(-46, 10, -150), label: "RAZORPAY", color: 0x7cf0d0, shape: () => cubeShell(SAT, 16),
+    { cluster: new THREE.Vector3(-46, 10, -150), label: "RAZORPAY", color: 0x7cf0d0, planet: "earth", radius: 9,
       camPos: new THREE.Vector3(-86, 16, -86), camLook: new THREE.Vector3(-86, 10, -150) },
-    { cluster: new THREE.Vector3(50, -8, -290), label: "PLATFORM", color: 0x8ab4ff, shape: () => torus(SAT, 11, 3.2),
+    { cluster: new THREE.Vector3(50, -8, -290), label: "PLATFORM", color: 0x8ab4ff, planet: "mars", radius: 7,
       camPos: new THREE.Vector3(90, -2, -226), camLook: new THREE.Vector3(90, -8, -290) },
-    { cluster: new THREE.Vector3(-44, 14, -430), label: "UNIQODE", color: 0xc9a3ff, shape: () => sphere(SAT, 11),
-      camPos: new THREE.Vector3(-84, 20, -366), camLook: new THREE.Vector3(-84, 14, -430) },
-    { cluster: new THREE.Vector3(48, -6, -570), label: "PROJECTS", color: 0x9ad8ff, shape: () => torus(SAT, 10, 3),
-      camPos: new THREE.Vector3(88, 0, -506), camLook: new THREE.Vector3(88, -6, -570) },
-    { cluster: new THREE.Vector3(0, 0, -710), label: "CONTACT", color: 0xffd38a, shape: () => spiral(isMobile ? 2400 : 5000, 16), hideLabel: true,
-      camPos: new THREE.Vector3(0, 20, -648), camLook: new THREE.Vector3(0, 16, -710) },
+    { cluster: new THREE.Vector3(-44, 14, -430), label: "UNIQODE", color: 0xc9a3ff, planet: "jupiter", radius: 13,
+      camPos: new THREE.Vector3(-74, 20, -366), camLook: new THREE.Vector3(-74, 14, -430) },
+    { cluster: new THREE.Vector3(48, -6, -570), label: "PROJECTS", color: 0x9ad8ff, planet: "saturn", radius: 9.5,
+      camPos: new THREE.Vector3(78, 0, -506), camLook: new THREE.Vector3(78, -6, -570) },
+    { cluster: new THREE.Vector3(0, 0, -710), label: "CONTACT", color: 0xffd38a, planet: "sun", radius: 12, hideLabel: true,
+      camPos: new THREE.Vector3(0, 20, -648), camLook: new THREE.Vector3(0, 29, -710) },
   ];
 
-  const satellites = [];
-  STOPS.forEach((s) => {
-    if (!s.shape) return;
-    const arr = s.shape();
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(arr, 3));
-    const pts = new THREE.Points(geo, new THREE.PointsMaterial({
-      size: 0.4, map: sprite, color: s.color, transparent: true,
-      depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.95,
-    }));
-    pts.position.copy(s.cluster);
-    scene.add(pts);
+  const planets = [];
+  STOPS.forEach((s, i) => {
+    if (!s.planet) return;
     if (!s.hideLabel) {
       const lab = labelSprite(s.label, "#" + new THREE.Color(s.color).getHexString());
-      lab.position.copy(s.cluster).add(new THREE.Vector3(0, 24, 0));
+      lab.position.copy(s.cluster).add(new THREE.Vector3(0, s.radius + 11, 0));
       scene.add(lab);
     }
-    satellites.push(pts);
+    // Built one after another so texture work never blocks a frame for long.
+    setTimeout(() => {
+      createPlanet(s.planet, { radius: s.radius, sprite, mobile: isMobile }).then((p) => {
+        p.group.position.copy(s.cluster);
+        scene.add(p.group);
+        planets.push(p);
+      });
+    }, 300 * i);
   });
 
   // ---- orbital map: concentric rings + radial scan-lines (radar), tilted ----
@@ -338,6 +338,19 @@ if (renderer) {
   window.__lenis = lenis;
   lenis.on("scroll", (e) => { progress = e.progress || 0; });
 
+  // The sideways offset that pushes each planet clear of the text card is scaled by the screen's
+  // aspect ratio, so narrow windows and phones keep the planet in frame instead of cropping it.
+  function layoutStops() {
+    const k = Math.min(1, Math.max(0.5, camera.aspect / 1.6));
+    STOPS.forEach((s) => {
+      s.pos = s.camPos.clone();
+      s.look = s.camLook.clone();
+      s.pos.x = s.cluster.x + (s.camPos.x - s.cluster.x) * k;
+      s.look.x = s.cluster.x + (s.camLook.x - s.cluster.x) * k;
+    });
+  }
+  layoutStops();
+
   const smooth = (f) => f * f * (3 - 2 * f);
   const tmpPos = new THREE.Vector3();
   const tmpLook = new THREE.Vector3();
@@ -346,11 +359,21 @@ if (renderer) {
     const fp = Math.max(0, Math.min(segs, progress * segs));
     const i = Math.min(segs - 1, Math.floor(fp));
     const f = smooth(fp - i);
-    tmpPos.copy(STOPS[i].camPos).lerp(STOPS[i + 1].camPos, f);
-    tmpLook.copy(STOPS[i].camLook).lerp(STOPS[i + 1].camLook, f);
+    tmpPos.copy(STOPS[i].pos).lerp(STOPS[i + 1].pos, f);
+    tmpLook.copy(STOPS[i].look).lerp(STOPS[i + 1].look, f);
     camera.position.lerp(tmpPos, reduceMotion ? 1 : 0.1);
     camera.lookAt(tmpLook);
   }
+
+  // ---- pointer (hover reaction; touch screens have no hover, so it stays off there) ----
+  const pointer = { x: 0, y: 0, active: false };
+  const tmpSize = new THREE.Vector2();
+  window.addEventListener("pointermove", (e) => {
+    pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+    pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    pointer.active = e.pointerType !== "touch";
+  });
+  document.documentElement.addEventListener("mouseleave", () => { pointer.active = false; });
 
   // ---- panel reveal + nav ----
   const panels = document.querySelectorAll(".panel");
@@ -377,7 +400,7 @@ if (renderer) {
     if (!reduceMotion) {
       stepMorph(core, dt);
       core.pts.rotation.y += dt * 0.035;
-      satellites.forEach((p, k) => { p.rotation.y += dt * (0.12 + k * 0.02); p.rotation.x += dt * 0.03; });
+      planets.forEach((p) => p.spin(dt));
       microGroup.rotation.y += dt * 0.012;
       mapGroup.rotation.z += dt * 0.012;
       spinners.forEach((s) => { s.o.rotation.x += dt * s.sx; s.o.rotation.y += dt * s.sy; });
@@ -393,6 +416,17 @@ if (renderer) {
       });
     }
     updateCamera();
+
+    // Cursor ray for the hover reaction (eased on/off so particles scatter and settle smoothly).
+    camera.updateMatrixWorld();
+    renderer.getDrawingBufferSize(tmpSize);
+    planetUniforms.uScale.value = tmpSize.y * 0.5;
+    planetUniforms.uTime.value = now * 0.001;
+    planetUniforms.uRayO.value.copy(camera.position);
+    planetUniforms.uRayD.value.set(pointer.x, pointer.y, 0.5).unproject(camera).sub(camera.position).normalize();
+    const hoverTarget = pointer.active && !reduceMotion ? 1 : 0;
+    planetUniforms.uHover.value += (hoverTarget - planetUniforms.uHover.value) * 0.12;
+
     composer.render();
     requestAnimationFrame(frame);
   }
@@ -404,6 +438,7 @@ if (renderer) {
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
     composer.setSize(window.innerWidth, window.innerHeight);
+    layoutStops();
   });
 
   // ---- hide loader ----
