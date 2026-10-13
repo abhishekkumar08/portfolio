@@ -114,6 +114,7 @@ export function makeBlackHole({ size = 52, position, mobile = false }) {
   mesh.visible = false;
   return {
     mesh,
+    setLowQuality: (low) => { mat.uniforms.uStep.value = low ? 0.05 : mobile ? 0.05 : 0.028; },
     update: (t, camera, fade) => {
       mesh.visible = fade > 0.01;
       if (!mesh.visible) return;

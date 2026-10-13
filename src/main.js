@@ -182,6 +182,10 @@ if (renderer) {
 
   const planets = [];
   const labels = [];
+  const bodyDefs = [];
+  // Weaker machines get a lighter particle density everywhere.
+  const lowEnd = isMobile || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+  const tier = lowEnd ? 0.7 : 1;
   STOPS.forEach((s, i) => {
     if (i === 0) return;
     const lab = labelSprite(s.label, "#" + new THREE.Color(s.color).getHexString());
@@ -191,14 +195,7 @@ if (renderer) {
     scene.add(lab);
     labels.push(lab);
     if (!s.planet) return;
-    // Built one after another so texture work never blocks a frame for long.
-    setTimeout(() => {
-      createPlanet(s.planet, { radius: s.radius, sprite, mobile: isMobile, densityScale: s.densityScale || 1 }).then((p) => {
-        p.group.position.copy(s.cluster);
-        scene.add(p.group);
-        planets.push(p);
-      });
-    }, 300 * i);
+    bodyDefs.push({ kind: s.planet, opts: { radius: s.radius, densityScale: s.densityScale || 1 }, pos: s.cluster.clone(), win: [i - 0.45, i + 0.45] });
   });
 
   // Fly-by bodies: the rest of the planets, with no text stop; they appear only while the camera is passing them.
@@ -211,21 +208,42 @@ if (renderer) {
     { planet: "neptune", label: "NEPTUNE", tint: "#6a94ff", pos: [30, -6, -690], radius: 25, win: [4.25, 4.8] },
     { planet: "pluto", label: "PLUTO", tint: "#d8bfa6", pos: [14, 8, -672], radius: 4.4, win: [4.35, 4.95] },
   ];
-  FLYBY.forEach((f, i) => {
+  FLYBY.forEach((f) => {
     const lab = labelSprite(f.label, f.tint);
     lab.position.set(f.pos[0], f.pos[1] + f.radius + 5, f.pos[2]);
     lab.userData.win = f.win;
     scene.add(lab);
     labels.push(lab);
-    setTimeout(() => {
-      createPlanet(f.planet, { radius: f.radius, sprite, mobile: isMobile, densityScale: 0.7 }).then((p) => {
-        p.group.position.set(...f.pos);
-        p.win = f.win;
-        scene.add(p.group);
-        planets.push(p);
-      });
-    }, 300 * (STOPS.length + i));
+    bodyDefs.push({ kind: f.planet, opts: { radius: f.radius, densityScale: 0.7 }, pos: new THREE.Vector3(...f.pos), win: f.win, fly: true });
   });
+
+  // Planets are built only when the scroll gets near them and freed when it moves far away (graphics memory + startup time).
+  const BUILD_AHEAD = 1.3, KEEP = 2.4;
+  let buildQueue = Promise.resolve();
+  function syncBodies(fp) {
+    for (const d of bodyDefs) {
+      const gap = fp < d.win[0] ? d.win[0] - fp : fp > d.win[1] ? fp - d.win[1] : 0;
+      if (!d.obj && !d.building && gap <= BUILD_AHEAD) {
+        d.building = true;
+        buildQueue = buildQueue.then(() => createPlanet(d.kind, { ...d.opts, densityScale: d.opts.densityScale * tier, sprite, mobile: isMobile }))
+          .then((p) => {
+            p.group.position.copy(d.pos);
+            if (d.fly) p.win = d.win;
+            scene.add(p.group);
+            planets.push(p);
+            d.obj = p;
+            d.building = false;
+            return new Promise((r) => setTimeout(r, 0));
+          });
+      } else if (d.obj && gap > KEEP) {
+        scene.remove(d.obj.group);
+        d.obj.dispose();
+        planets.splice(planets.indexOf(d.obj), 1);
+        d.obj = null;
+      }
+    }
+  }
+  syncBodies(0);
 
   // Section openers: small grey dotted lettering the camera flies past (EXPERIENCE / PROJECTS / CONTACT).
   const openers = [];
@@ -348,10 +366,12 @@ if (renderer) {
 
     const extras = extra ? extra() : [];
     const parts = [...meshes, dustPts, ...extras];
+    let shown = false;
     return {
       cz: (zInner + zOuter) / 2,
       fade,
       setFade: (f) => {
+        shown = f > 0.01;
         parts.forEach((o) => { o.visible = f > 0.01; });
         tag.visible = f > 0.01;
         tag.material.opacity = f * 0.85;
@@ -360,6 +380,7 @@ if (renderer) {
         dustPts.material.opacity = dust.opacity * f;
       },
       update: (dt) => {
+        if (!shown) return;
         rocks.forEach((a) => {
           a.x += a.vx * dt;
           if (a.x > xSpan) a.x -= 2 * xSpan;
@@ -630,7 +651,28 @@ if (renderer) {
   // ---- render loop ----
   let last = performance.now();
   let camFp = 0; // scroll position eased the same way the camera is, so labels follow where the camera really is
+  let frameN = 0;
+  // Adaptive quality: if the frame rate stays low, drop the render resolution (and the black hole's trace detail) step by step.
+  const quality = { pr: renderer.getPixelRatio(), acc: 0, n: 0, floor: 0.75 };
+  let lastRaw = performance.now();
+  function applyQuality() {
+    renderer.setPixelRatio(quality.pr);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    composer.setPixelRatio(quality.pr);
+    composer.setSize(window.innerWidth, window.innerHeight);
+    blackHole.setLowQuality(quality.pr < 1.1);
+  }
   function frame(now) {
+    const raw = now - lastRaw;
+    lastRaw = now;
+    if (!document.hidden && raw < 250) {
+      quality.acc += raw;
+      if (++quality.n >= 120) {
+        const avg = quality.acc / quality.n;
+        quality.acc = 0; quality.n = 0;
+        if (now > 5000 && avg > 26 && quality.pr > quality.floor) { quality.pr = Math.max(quality.floor, quality.pr * 0.8); applyQuality(); }
+      }
+    }
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     // pause the 3D render while the minimal résumé view is active
@@ -639,9 +681,10 @@ if (renderer) {
       return;
     }
     lenis.raf(now);
+    if (++frameN % 15 === 0) syncBodies(progress * (STOPS.length - 1));
     if (!reduceMotion) {
       core.pts.rotation.y += dt * 0.02;
-      planets.forEach((p) => p.spin(dt));
+      planets.forEach((p) => { if (p.group.visible) p.spin(dt); });
       belts.forEach((b) => b.update(dt));
       microGroup.rotation.y += dt * 0.012;
       mapGroup.rotation.z += dt * 0.012;

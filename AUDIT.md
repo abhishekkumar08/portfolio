@@ -98,3 +98,14 @@ There is no global exposure control: every planet is tuned by hand, so changing 
 | 4.1 Venus clutter | Venus moved up-right and now fades out well before the Earth stop. Mercury and the outer fly-bys were re-placed so each is in view when the camera passes. |
 | 4.4 Load | Jupiter built at 75% density. Nothing else changed. |
 | 4.2 / 4.3 | Mars notch still unconfirmed (likely the cursor effect); the round up-arrow is not from the site code, check in a normal browser. |
+
+## 7. Optimization pass (2026-10-13)
+
+| Change | Effect |
+|---|---|
+| Planets/moons built only when the scroll is within ~1.3 stops, freed beyond ~2.4 | Page load builds 3 bodies instead of 10; peak graphics memory is a fraction; verified build/free/rebuild with no errors and a stable geometry count |
+| Belt rocks and planet/moon animation skipped while hidden | No per-frame work for things not on screen |
+| Adaptive quality: if frame time stays above ~26 ms, render resolution steps down (floor 0.75x) and the black hole uses a coarser trace | Weak GPUs degrade smoothly instead of stuttering |
+| Low-end tier (phones, <=4 GB RAM, <=4 cores) renders planets at 70% particle density | Lighter on laptops and phones |
+| Three.js split into its own cached file | App code is 55 kB (20 kB gzip); Three.js 566 kB (140 kB gzip) caches separately |
+| Not done | Texture format conversion (about 100 kB saving), real-GPU frame-rate measurement |

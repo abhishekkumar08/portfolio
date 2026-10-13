@@ -503,6 +503,12 @@ export async function createPlanet(kind, { radius, sprite, mobile, densityScale 
         if (m.track) m.track.material.uniforms.uFade.value = f;
       });
     },
+    dispose: () => {
+      group.traverse((o) => {
+        if (o.geometry) o.geometry.dispose();
+        if (o.material) o.material.dispose();
+      });
+    },
     spin: (dt) => {
       parts.forEach((p) => { p.obj.rotation.y += dt * (p.speed || 0); });
       sats.forEach((m) => {
