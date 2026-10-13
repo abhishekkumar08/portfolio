@@ -381,3 +381,30 @@ html.minimal, html.minimal body { background: #06080f; }
   .m-job-head span { white-space: normal; }
   #view-toggle { right: 14px; bottom: 14px; padding: 9px 14px; font-size: 12px; }
 }
+
+/* Section-opener spacers (the dotted titles live in the 3D scene) + screen-reader-only headings */
+.spacer { min-height: 70vh; pointer-events: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Project links inside cards */
+.plinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; pointer-events: auto; }
+.panel.right .plinks { justify-content: flex-end; }
+.plink {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-decoration: none;
+  color: var(--accent);
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(124, 198, 255, 0.28);
+  background: rgba(124, 198, 255, 0.07);
+  transition: background 0.2s, color 0.2s;
+}
+.plink:hover { background: rgba(124, 198, 255, 0.18); color: #fff; }
+@media (max-width: 720px) {
+  .spacer { min-height: 45vh; }
+  .panel.right .plinks { justify-content: flex-start; }
+}
+
+.m-job li a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(124, 198, 255, 0.35); }
+.m-job li a:hover { color: #fff; }

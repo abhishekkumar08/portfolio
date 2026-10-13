@@ -248,15 +248,20 @@ if (renderer) {
   // Section openers: small grey dotted lettering the camera flies past (EXPERIENCE / PROJECTS / CONTACT).
   const openers = [];
   function dottedText(str, pos, worldH, win) {
-    const W = 1400, H = 240;
+    const probe = document.createElement("canvas").getContext("2d");
+    const font = '600 150px "JetBrains Mono", ui-monospace, monospace';
+    probe.font = font;
+    probe.letterSpacing = "26px";
+    const W = Math.ceil(probe.measureText(str).width) + 160, H = 260;
     const c = document.createElement("canvas");
     c.width = W; c.height = H;
     const g = c.getContext("2d");
     g.fillStyle = "#fff";
-    g.font = '600 150px "JetBrains Mono", ui-monospace, monospace';
+    g.font = font;
+    g.letterSpacing = "26px";
     g.textAlign = "center";
     g.textBaseline = "middle";
-    g.fillText(str.split("").join(" "), W / 2, H / 2);
+    g.fillText(str, W / 2 + 13, H / 2);
     const data = g.getImageData(0, 0, W, H).data;
     const hits = [];
     for (let py = 0; py < H; py += 2) for (let px = 0; px < W; px += 2) if (data[(py * W + px) * 4 + 3] > 128) hits.push(px, py);
@@ -278,9 +283,12 @@ if (renderer) {
     scene.add(pts);
     openers.push({ pts, win });
   }
-  dottedText("EXPERIENCE", [-48, 8, -58], 5.5, [0.12, 0.78]);
-  dottedText("PROJECTS", [2, 8, -486], 5.5, [3.1, 3.9]);
-  dottedText("CONTACT", [40, 10, -612], 5.5, [4.4, 4.95]);
+  // Positions are ahead of the camera at the middle of each opener's spacer; windows are in stop units (0 = hero ... 5 = contact).
+  dottedText("EXPERIENCE", [-30, 6, -78], 7.5, [0.1, 0.55]);
+  dottedText("RAZORPAY", [-69, 9, -94], 4.2, [0.42, 0.9]);
+  dottedText("UNIQODE", [3, 9, -351], 4.2, [2.25, 2.78]);
+  dottedText("PROJECTS", [2, 8, -486], 4.2, [3.2, 3.8]);
+  dottedText("CONTACT", [40, 10, -612], 4.2, [4.4, 4.95]);
 
   // ---- shared sunlight for the rock belts ----
   const sunLight = new THREE.DirectionalLight(0xfff0dd, 2.4);
@@ -592,7 +600,7 @@ if (renderer) {
   composer.addPass(bloom);
 
   // ---- scroll (Lenis) -> camera progress ----
-  let progress = 0;
+  let fpTarget = 0; // scroll position expressed in stop units (0 = hero ... 5 = contact), measured by where each stop's panel sits
   const lenis = new Lenis({
     smoothWheel: !reduceMotion,
     lerp: 0.08,
@@ -601,7 +609,25 @@ if (renderer) {
     prevent: () => document.documentElement.classList.contains("minimal"),
   });
   window.__lenis = lenis;
-  lenis.on("scroll", (e) => { progress = e.progress || 0; });
+  let anchors = [0, 1];
+  function computeAnchors() {
+    const vh = window.innerHeight;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+    anchors = [...document.querySelectorAll("#scroll [data-stop]")]
+      .sort((x, y) => x.dataset.stop - y.dataset.stop)
+      .map((el) => Math.min(maxScroll, Math.max(0, el.getBoundingClientRect().top + window.scrollY + el.offsetHeight / 2 - vh / 2)));
+    anchors[0] = 0;
+    for (let i = 1; i < anchors.length; i++) anchors[i] = Math.max(anchors[i], anchors[i - 1] + 1);
+  }
+  function fpAt(y) {
+    if (y <= anchors[0]) return 0;
+    for (let i = 1; i < anchors.length; i++) if (y <= anchors[i]) return i - 1 + (y - anchors[i - 1]) / (anchors[i] - anchors[i - 1]);
+    return anchors.length - 1;
+  }
+  computeAnchors();
+  new ResizeObserver(() => { computeAnchors(); fpTarget = fpAt(window.scrollY); }).observe(document.getElementById("scroll"));
+  window.addEventListener("load", () => { computeAnchors(); fpTarget = fpAt(window.scrollY); });
+  lenis.on("scroll", (e) => { fpTarget = fpAt(e.scroll); });
 
   // The sideways offset that pushes each planet clear of the text card is scaled by the screen's
   // aspect ratio, so narrow windows and phones keep the planet in frame instead of cropping it.
@@ -621,7 +647,7 @@ if (renderer) {
   const tmpLook = new THREE.Vector3();
   function updateCamera() {
     const segs = STOPS.length - 1;
-    const fp = Math.max(0, Math.min(segs, progress * segs));
+    const fp = Math.max(0, Math.min(segs, fpTarget));
     const i = Math.min(segs - 1, Math.floor(fp));
     const f = smooth(fp - i);
     tmpPos.copy(STOPS[i].pos).lerp(STOPS[i + 1].pos, f);
@@ -681,7 +707,7 @@ if (renderer) {
       return;
     }
     lenis.raf(now);
-    if (++frameN % 15 === 0) syncBodies(progress * (STOPS.length - 1));
+    if (++frameN % 15 === 0) syncBodies(fpTarget);
     if (!reduceMotion) {
       core.pts.rotation.y += dt * 0.02;
       planets.forEach((p) => { if (p.group.visible) p.spin(dt); });
@@ -704,7 +730,7 @@ if (renderer) {
 
     // Planets are huge, so each one fades out with distance instead of showing through other scenes.
     const fadeAt = (pos, start = 100, span = 90) => fadeBy(camera.position.distanceTo(pos), start, span);
-    camFp += (progress * (STOPS.length - 1) - camFp) * (reduceMotion ? 1 : 0.1);
+    camFp += (fpTarget - camFp) * (reduceMotion ? 1 : 0.1);
     const fp = camFp;
     const winFade = ([a, b], e = 0.15) => smooth(clamp01((fp - a) / e)) * smooth(clamp01((b - fp) / e));
     planets.forEach((p) => {
