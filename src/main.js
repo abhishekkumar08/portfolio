@@ -277,7 +277,7 @@ if (renderer) {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(a, 3));
     const pts = new THREE.Points(geo, new THREE.PointsMaterial({
-      color: 0xa4abb7, size: 0.2, map: sprite, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0,
+      color: 0xe6ebf7, size: 0.27, map: sprite, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0,
     }));
     pts.position.set(...pos);
     scene.add(pts);
@@ -446,49 +446,6 @@ if (renderer) {
   const blackHole = makeBlackHole({ size: 52, position: STOPS[5].cluster, mobile: isMobile });
   scene.add(blackHole.mesh);
 
-  // ---- comets: dark nucleus, glowing coma, straight blue ion tail + broader curved yellow dust tail, both pointing away from the Sun ----
-  function makeComet(pos, length) {
-    const nIon = isMobile ? 1500 : 3600, nDust = isMobile ? 2400 : 5600, n = nIon + nDust;
-    const p = new Float32Array(n * 3), c = new Float32Array(n * 3);
-    for (let k = 0; k < n; k++) {
-      const ion = k < nIon;
-      const t = Math.pow(Math.random(), 1.4);
-      let x, y, z, col, a;
-      if (ion) { z = t * length; const sp = 0.25 + 1.3 * t; x = gauss() * sp; y = gauss() * sp; col = [0.45, 0.72, 1.0]; a = Math.pow(1 - t, 1.3) * 0.95; }
-      else { z = t * length * 0.72; const sp = 0.6 + 4.2 * t; x = length * 0.2 * t * t + gauss() * sp; y = gauss() * sp * 0.7; col = [1.0, 0.9, 0.7]; a = Math.pow(1 - t, 1.1) * 0.6; }
-      p[k * 3] = x; p[k * 3 + 1] = y; p[k * 3 + 2] = z;
-      c[k * 3] = col[0] * a; c[k * 3 + 1] = col[1] * a; c[k * 3 + 2] = col[2] * a;
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.BufferAttribute(p, 3));
-    g.setAttribute("color", new THREE.BufferAttribute(c, 3));
-    const tail = new THREE.Points(g, new THREE.PointsMaterial({
-      size: 0.32, map: sprite, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    }));
-    const nucleus = new THREE.Mesh(new THREE.IcosahedronGeometry(0.7, 1), new THREE.MeshStandardMaterial({ color: 0x2a2623, roughness: 1, flatShading: true, transparent: true }));
-    const glow = (scale, color, opacity) => {
-      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sprite, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity }));
-      sp.scale.set(scale, scale, 1);
-      sp.userData.base = opacity;
-      return sp;
-    };
-    const coma = [glow(6, 0xdfeaff, 0.75), glow(15, 0x7aa8ff, 0.3)];
-    const group = new THREE.Group();
-    group.add(tail, nucleus, ...coma);
-    group.position.set(...pos);
-    group.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), SUN_DIR.clone().negate());
-    scene.add(group);
-    return {
-      pos: group.position,
-      setFade: (f) => {
-        group.visible = f > 0.01;
-        tail.material.opacity = f;
-        nucleus.material.opacity = f;
-        coma.forEach((sp) => { sp.material.opacity = sp.userData.base * f; });
-      },
-    };
-  }
-  const realComets = [makeComet([-70, 28, -35], 95), makeComet([62, 20, -455], 80)];
 
   // ---- orbital map: concentric rings + radial scan-lines (radar), tilted ----
   const mapGroup = new THREE.Group();
@@ -729,7 +686,6 @@ if (renderer) {
     updateCamera();
 
     // Planets are huge, so each one fades out with distance instead of showing through other scenes.
-    const fadeAt = (pos, start = 100, span = 90) => fadeBy(camera.position.distanceTo(pos), start, span);
     camFp += (fpTarget - camFp) * (reduceMotion ? 1 : 0.1);
     const fp = camFp;
     const winFade = ([a, b], e = 0.15) => smooth(clamp01((fp - a) / e)) * smooth(clamp01((b - fp) / e));
@@ -741,9 +697,8 @@ if (renderer) {
     });
     blackHole.update(now * 0.001, camera, reduceMotion ? 1 : fadeBy(camera.position.distanceTo(blackHole.mesh.position), 105, 85));
     belts.forEach((b) => b.setFade(fadeBy(Math.abs(camera.position.z - b.cz), b.fade[0], b.fade[1])));
-    realComets.forEach((c) => c.setFade(fadeAt(c.pos, 55, 45)));
     labels.forEach((l) => { const f = winFade(l.userData.win); l.visible = f > 0.01; l.material.opacity = f * 0.85; });
-    openers.forEach((o) => { const f = winFade(o.win, 0.2); o.pts.visible = f > 0.01; o.pts.material.opacity = 0.8 * f; });
+    openers.forEach((o) => { const f = winFade(o.win, 0.2); o.pts.visible = f > 0.01; o.pts.material.opacity = 1.0 * f; });
 
     // Cursor ray for the hover reaction (eased on/off so particles scatter and settle smoothly).
     camera.updateMatrixWorld();
