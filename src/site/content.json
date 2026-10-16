@@ -1,0 +1,407 @@
+{
+  "site": {
+    "url": "https://abhishekkumar08.me/",
+    "name": "Abhishek Kumar",
+    "initials": "AK",
+    "role": "Senior Frontend Engineer",
+    "company": "Razorpay",
+    "title": "Abhishek Kumar — Senior Frontend Engineer (React, TypeScript)",
+    "description": "Abhishek Kumar is a Senior Frontend Engineer (React, TypeScript, microfrontends, design systems) building reconciliation and payments platforms at Razorpay.",
+    "email": "abhishek022kk@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/abhishek0810/",
+    "github": "https://github.com/abhishekkumar08",
+    "resume": "https://drive.google.com/drive/folders/1jy70ztwdU0paYU9L3IKfmKhybrhtA5ot?usp=sharing",
+    "universe": "/universe/"
+  },
+  "hero": {
+    "kicker": "Senior Frontend Engineer · Razorpay",
+    "headlineLines": [
+      "I build the frontend platforms",
+      "that payments teams <em>ship on.</em>"
+    ],
+    "intro": "I'm Abhishek Kumar. I design microfrontend architecture, lead design-system migrations and build AI-assisted developer tooling for Razorpay's reconciliation platform.",
+    "primaryCta": {
+      "label": "See my work",
+      "href": "#experience"
+    },
+    "secondaryCta": {
+      "label": "Start a conversation",
+      "href": "#contact"
+    }
+  },
+  "about": {
+    "label": "About",
+    "heading": "I make big frontends easier to build, ship and trust.",
+    "paragraphs": [
+      "I have 4+ years of experience building the frontend of payment and reconciliation platforms. Today I lead frontend architecture for Razorpay's reconciliation platform: how it is split, built, rolled out and kept fast.",
+      "Before that I built a design system and moved legacy flows to Next.js at Uniqode. I care about performance, accessibility, testing and the tooling that lets other engineers move quickly."
+    ],
+    "proof": [
+      {
+        "value": 50,
+        "prefix": "~",
+        "suffix": "%",
+        "label": "faster build-to-production",
+        "note": "microfrontend platform"
+      },
+      {
+        "value": 500,
+        "suffix": "+",
+        "label": "files moved to Blade v12",
+        "note": "live app, no feature freeze"
+      },
+      {
+        "text": "7d → 30m",
+        "label": "workspace onboarding",
+        "note": "MCP agent platform"
+      }
+    ]
+  },
+  "experience": {
+    "label": "Experience",
+    "heading": "Where I've worked and what I delivered.",
+    "roles": [
+      {
+        "mark": "RZ",
+        "company": "Razorpay",
+        "title": "Senior Frontend Engineer",
+        "dates": "Jul 2024 – Present",
+        "current": true,
+        "scope": "Frontend architecture, design systems and developer tooling for Razorpay's reconciliation platform.",
+        "groups": [
+          {
+            "name": "Architecture",
+            "bullets": [
+              "Architected the Recon-SaaS frontend as a microfrontend platform with independent per-surface build and deployment. Build-to-production time down ~50%.",
+              "Rolled out the platform's largest re-architecture behind a per-workspace experiment flag with a fail-safe fallback, so each workspace moved over, and rolled back, on its own."
+            ]
+          },
+          {
+            "name": "Product surfaces",
+            "bullets": [
+              "Built case management with RBAC: maker-checker approvals, scroll-synced split-screen diff and virtualised 10K+ row grids. Manual reconciliation effort down 20%.",
+              "Shipped the FinOps reconciliation dashboard 0→1 (manual and 3-way matching, escrow tagging, report generation) with unit and Playwright E2E coverage."
+            ]
+          },
+          {
+            "name": "Platform and AI tooling",
+            "bullets": [
+              "Led the Blade v12 design-system migration of a live 500+ file admin app with no feature freeze: codemods plus hand-resolved APIs. 20% smaller bundle, zero teams blocked.",
+              "Built an MCP agent platform that creates and validates reconciliation workspaces (file types, matching rules, dry runs) and triages incidents. Onboarding from 7 days to 30 minutes."
+            ]
+          },
+          {
+            "name": "Leadership and backend",
+            "bullets": [
+              "Authored the design docs behind the two largest re-architectures, serve as primary frontend on-call and mentor 4 engineers across two pods.",
+              "Extended a Go reconciliation service for UPI switch data (async task orchestration, report generation, alerting) and held it to 95%+ unit-test coverage."
+            ]
+          }
+        ],
+        "highlight": "Tesla Award nomination for the Blade v12 migration",
+        "tags": [
+          "React",
+          "TypeScript",
+          "Microfrontends",
+          "Module Federation",
+          "Zustand",
+          "React Query",
+          "AG Grid",
+          "Playwright",
+          "Go"
+        ]
+      },
+      {
+        "mark": "UQ",
+        "company": "Uniqode (formerly Beaconstac)",
+        "title": "Frontend Developer",
+        "dates": "Aug 2022 – Jul 2024",
+        "current": false,
+        "scope": "Product UI and marketing surfaces for a QR-code platform used by businesses.",
+        "groups": [
+          {
+            "name": "Design system",
+            "bullets": [
+              "Built the Ohana Design System with the design team. Design inconsistencies down 90% and feature implementation faster across product teams."
+            ]
+          },
+          {
+            "name": "Migration and quality",
+            "bullets": [
+              "Migrated the QR generator, schedule-demo and pricing flows to Next.js with Datadog-backed testing. Production breakage down 60%."
+            ]
+          },
+          {
+            "name": "Performance and security",
+            "bullets": [
+              "Improved Core Web Vitals (LCP, CLS, FCP) across surfaces serving 100K+ monthly visitors.",
+              "Contributed to the Beaconstac→Uniqode rebrand and hardened the Content Security Policy against XSS."
+            ]
+          }
+        ],
+        "tags": [
+          "React",
+          "Next.js",
+          "Design Systems",
+          "SCSS",
+          "Datadog",
+          "Core Web Vitals"
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "label": "Skills",
+    "heading": "Technologies I use across the frontend and its platform.",
+    "note": "Years are approximate.",
+    "groups": [
+      {
+        "name": "Frontend",
+        "items": [
+          {
+            "name": "React",
+            "years": 4
+          },
+          {
+            "name": "TypeScript",
+            "years": 4
+          },
+          {
+            "name": "JavaScript",
+            "years": 5
+          },
+          {
+            "name": "Next.js",
+            "years": 2
+          },
+          {
+            "name": "HTML and CSS",
+            "years": 5
+          },
+          {
+            "name": "SCSS",
+            "years": 3
+          }
+        ]
+      },
+      {
+        "name": "State and data",
+        "items": [
+          {
+            "name": "Redux Toolkit",
+            "years": 4
+          },
+          {
+            "name": "React Query",
+            "years": 2
+          },
+          {
+            "name": "Zustand",
+            "years": 2
+          },
+          {
+            "name": "AG Grid",
+            "years": 2
+          },
+          {
+            "name": "WebSockets",
+            "years": 2
+          }
+        ]
+      },
+      {
+        "name": "Frontend platform",
+        "items": [
+          {
+            "name": "Microfrontends",
+            "years": 2
+          },
+          {
+            "name": "Module Federation",
+            "years": 2
+          },
+          {
+            "name": "Design systems",
+            "years": 3
+          },
+          {
+            "name": "Vite",
+            "years": 3
+          },
+          {
+            "name": "Nx / Turborepo",
+            "years": 2
+          }
+        ]
+      },
+      {
+        "name": "Testing and quality",
+        "items": [
+          {
+            "name": "Jest",
+            "years": 4
+          },
+          {
+            "name": "React Testing Library",
+            "years": 3
+          },
+          {
+            "name": "Playwright",
+            "years": 2
+          },
+          {
+            "name": "Visual regression",
+            "years": 2
+          },
+          {
+            "name": "Axe (accessibility)",
+            "years": 2
+          }
+        ]
+      },
+      {
+        "name": "Performance",
+        "items": [
+          {
+            "name": "Core Web Vitals",
+            "years": 3
+          },
+          {
+            "name": "Lighthouse CI",
+            "years": 2
+          },
+          {
+            "name": "Performance budgets",
+            "years": 2
+          },
+          {
+            "name": "Code splitting",
+            "years": 3
+          }
+        ]
+      },
+      {
+        "name": "Backend and DevOps",
+        "items": [
+          {
+            "name": "Node.js",
+            "years": 3
+          },
+          {
+            "name": "Go",
+            "years": 1
+          },
+          {
+            "name": "Docker",
+            "years": 2
+          },
+          {
+            "name": "Kubernetes",
+            "years": 1
+          },
+          {
+            "name": "GitHub Actions",
+            "years": 3
+          },
+          {
+            "name": "MCP / AI tooling",
+            "years": 1
+          }
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "label": "Projects",
+    "heading": "Things I build on my own time.",
+    "items": [
+      {
+        "name": "MoneyWise",
+        "stat": "6 microfrontends · 61 routes",
+        "description": "A frontend platform for a personal-finance suite: a token-based design system and an observability package (error reporting, web-vitals RUM to Grafana) used by six independently deployed microfrontends behind an nginx host shell, with CI bundle budgets, offline-first flows and a feature-flag SDK.",
+        "tags": [
+          "React",
+          "TypeScript",
+          "Vite",
+          "Kubernetes"
+        ],
+        "links": [
+          {
+            "label": "Source",
+            "href": "https://github.com/abhishekkumar08/bill-reader-suite"
+          }
+        ]
+      },
+      {
+        "name": "Sales Pipeline",
+        "stat": "50K deals · 73 tests",
+        "description": "A keyboard-driven pipeline screen for 20 reps sharing about 50,000 deals: a prioritised Today list, visible save state with retry and undo, live teammate edits that never reorder what you are looking at, and bulk moves by filter.",
+        "tags": [
+          "React",
+          "TypeScript",
+          "Redux Toolkit",
+          "Playwright"
+        ],
+        "links": [
+          {
+            "label": "Live",
+            "href": "https://sales-pipeline-beryl.vercel.app"
+          },
+          {
+            "label": "Source",
+            "href": "https://github.com/abhishekkumar08/sales-pipeline"
+          }
+        ]
+      },
+      {
+        "name": "Razorpay Hackathon",
+        "stat": "4th of 200+ teams",
+        "description": "An e-commerce site that lets local artisans and small businesses sell their goods online, with checkout through the Razorpay Payments API.",
+        "tags": [
+          "React",
+          "Node",
+          "Express",
+          "Razorpay API"
+        ],
+        "links": [
+          {
+            "label": "Live",
+            "href": "https://razorpay-hackathon.vercel.app"
+          },
+          {
+            "label": "Source",
+            "href": "https://github.com/abhishekkumar08/Razorpay_Hackathon"
+          }
+        ]
+      },
+      {
+        "name": "Darpan",
+        "stat": "WebRTC, peer to peer",
+        "description": "Browser-to-browser video calling: share an ID, the other person calls, and audio and video stream directly between the two browsers.",
+        "tags": [
+          "React",
+          "WebRTC",
+          "PeerJS",
+          "Material UI"
+        ],
+        "links": [
+          {
+            "label": "Live",
+            "href": "https://darpan-video-chat.netlify.app/"
+          },
+          {
+            "label": "Source",
+            "href": "https://github.com/abhishekkumar08/Darpan-video-chat-app"
+          }
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "label": "Contact",
+    "heading": "Open to senior frontend and frontend-platform roles.",
+    "body": "If you are building something where reliability and speed of delivery matter, I would like to hear about it.",
+    "education": "B.Tech, Computer Science Engineering — Bakhtiyarpur College of Engineering, 2018–2022 · CGPA 8.25",
+    "recognition": "Tesla Award nomination for the Blade v12 migration · 4th of 200+ teams in a Razorpay hackathon"
+  }
+}
