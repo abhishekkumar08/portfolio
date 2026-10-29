@@ -34,7 +34,8 @@
     "heading": "I make big frontends easier to build, ship and trust.",
     "paragraphs": [
       "I have 4+ years of experience building the frontend of payment and reconciliation platforms. Today I lead frontend architecture for Razorpay's reconciliation platform: how it is split, built, rolled out and kept fast.",
-      "Before that I built a design system and moved legacy flows to Next.js at Uniqode. I care about performance, accessibility, testing and the tooling that lets other engineers move quickly."
+      "Before that I built a design system and moved legacy flows to Next.js at Uniqode. I care about performance, accessibility, testing and the tooling that lets other engineers move quickly.",
+      "Outside work I build and ship whole products end to end: an interview-prep platform, a personal-finance suite, a handwriting-notes app and a 3D browser game. It keeps my hands on mobile, graphics and AI tooling as well."
     ],
     "proof": [
       {
@@ -67,7 +68,7 @@
         "title": "Senior Frontend Engineer",
         "dates": "Jul 2024 – Present",
         "current": true,
-        "scope": "Frontend architecture, design systems and developer tooling for Razorpay's reconciliation platform.",
+        "scope": "Frontend architecture, design systems and developer tooling for Razorpay's reconciliation platform. Since October 2026 on the Standard Checkout team.",
         "groups": [
           {
             "name": "Architecture",
@@ -153,7 +154,7 @@
   "skills": {
     "label": "Skills",
     "heading": "Technologies I use across the frontend and its platform.",
-    "note": "Years are approximate.",
+    "note": "Years are approximate. Newer skills show the year I started.",
     "groups": [
       {
         "name": "Frontend",
@@ -181,6 +182,10 @@
           {
             "name": "SCSS",
             "years": 3
+          },
+          {
+            "name": "Astro",
+            "since": 2026
           }
         ]
       },
@@ -304,8 +309,83 @@
             "years": 3
           },
           {
+            "name": "Fastify and Prisma",
+            "years": 1
+          },
+          {
+            "name": "PostgreSQL",
+            "years": 2
+          },
+          {
+            "name": "Kafka and BullMQ",
+            "years": 1
+          },
+          {
+            "name": "Python and FastAPI",
+            "since": 2026
+          }
+        ]
+      },
+      {
+        "name": "AI and agents",
+        "items": [
+          {
             "name": "MCP / AI tooling",
             "years": 1
+          },
+          {
+            "name": "Claude Code and agent workflows",
+            "since": 2026
+          },
+          {
+            "name": "RAG (LlamaIndex, Qdrant)",
+            "since": 2026
+          },
+          {
+            "name": "Local LLMs (Ollama)",
+            "since": 2026
+          },
+          {
+            "name": "Remotion and generated video",
+            "since": 2026
+          }
+        ]
+      },
+      {
+        "name": "Graphics and games",
+        "items": [
+          {
+            "name": "Three.js and WebGL",
+            "since": 2026
+          },
+          {
+            "name": "GLSL shaders",
+            "since": 2026
+          },
+          {
+            "name": "Phaser",
+            "since": 2026
+          },
+          {
+            "name": "Canvas and Skia",
+            "since": 2026
+          }
+        ]
+      },
+      {
+        "name": "Mobile",
+        "items": [
+          {
+            "name": "React Native and Expo",
+            "since": 2026
+          },
+          {
+            "name": "Flutter and Dart",
+            "since": 2026
+          },
+          {
+            "name": "Gesture Handler and Reanimated",
+            "since": 2026
           }
         ]
       }
@@ -313,89 +393,339 @@
   },
   "projects": {
     "label": "Projects",
-    "heading": "Things I build on my own time.",
-    "items": [
+    "heading": "Things I build, at work and on my own time.",
+    "allHref": "/projects/",
+    "allLabel": "All projects",
+    "pageHeading": "Things I've built.",
+    "pageIntro": "From interview prep and personal finance to a design system, AI developer tools and a 3D game. These are products I designed and shipped on my own time. Most are local projects, so links appear only where the code or a live version is public.",
+    "groups": [
       {
-        "name": "MoneyWise",
-        "stat": "6 microfrontends · 61 routes",
-        "description": "A frontend platform for a personal-finance suite: a token-based design system and an observability package (error reporting, web-vitals RUM to Grafana) used by six independently deployed microfrontends behind an nginx host shell, with CI bundle budgets, offline-first flows and a feature-flag SDK.",
-        "tags": [
-          "React",
-          "TypeScript",
-          "Vite",
-          "Kubernetes"
-        ],
-        "links": [
+        "name": "Products and platforms",
+        "hue": 215,
+        "blurb": "Full products with a backend, a design system and tests.",
+        "items": [
           {
-            "label": "Source",
-            "href": "https://github.com/abhishekkumar08/bill-reader-suite"
+            "name": "AceLab",
+            "home": true,
+            "image": "/projects/acelab.jpg",
+            "imageAlt": "The AceLab home page: a plan for developer interviews, with guides, cheatsheets, company loops and a shared jobs board.",
+            "stat": "1,200+ tests · 4 tracks",
+            "description": "An interview-prep workspace: data structures, low-level and system design, and front-end practice that runs in a sandbox in your browser. It adds 62 long guides, 51 company loops, an AI mock interviewer with a scored breakdown, and a plan that schedules the days before your interview.",
+            "tags": [
+              "Next.js",
+              "TypeScript",
+              "Express",
+              "Monaco",
+              "Playwright",
+              "Kasumi"
+            ],
+            "links": []
+          },
+          {
+            "name": "MoneyWise",
+            "home": true,
+            "figure": "6",
+            "figureLabel": "apps on one API",
+            "stat": "6 apps · 38 data models",
+            "description": "A local-first personal-finance suite: expenses, fuel, split-pay, price tracking and tax prep as six independently deployed apps behind one Fastify API. It has a transactional outbox into Kafka, DuckDB analytics, field encryption, real-user monitoring and CI bundle budgets.",
+            "tags": [
+              "React",
+              "TypeScript",
+              "Fastify",
+              "Prisma",
+              "Kafka",
+              "Playwright"
+            ],
+            "links": [
+              {
+                "label": "Source",
+                "href": "https://github.com/abhishekkumar08/bill-reader-suite"
+              }
+            ]
+          },
+          {
+            "name": "Kasumi design system",
+            "home": true,
+            "figure": "81",
+            "figureLabel": "components",
+            "stat": "81 components · 4 packages",
+            "description": "A glass-first React design system with tokens, a Tailwind plugin, light and dark themes and automated contrast checks. It ships with three small packages the apps share: Inkan for auth, Mimamori for real-user monitoring and Soroban for rupee-first money formatting.",
+            "tags": [
+              "React",
+              "Tailwind",
+              "Storybook",
+              "TypeScript",
+              "Accessibility"
+            ],
+            "links": []
+          },
+          {
+            "name": "YAC suite",
+            "figure": "5",
+            "figureLabel": "products",
+            "stat": "5 products · 650+ tests",
+            "description": "Five product prototypes, most on the same design system: a CRM with pipeline, quotes, cases and approvals; video meetings on a mediasoup SFU with captions and breakout rooms; a stays marketplace with a map; a music app; and an infinite-canvas whiteboard and diagram editor.",
+            "tags": [
+              "React",
+              "Node",
+              "mediasoup",
+              "Fastify",
+              "Leaflet"
+            ],
+            "links": []
           }
         ]
       },
       {
-        "name": "Sales Pipeline",
-        "stat": "50K deals · 73 tests",
-        "description": "A keyboard-driven pipeline screen for 20 reps sharing about 50,000 deals: a prioritised Today list, visible save state with retry and undo, live teammate edits that never reorder what you are looking at, and bulk moves by filter.",
-        "tags": [
-          "React",
-          "TypeScript",
-          "Redux Toolkit",
-          "Playwright"
-        ],
-        "links": [
+        "name": "Mobile",
+        "hue": 160,
+        "blurb": "Native-feeling apps for phones.",
+        "items": [
           {
-            "label": "Live",
-            "href": "https://sales-pipeline-beryl.vercel.app"
+            "name": "YAC Notes",
+            "home": true,
+            "figure": "182",
+            "figureLabel": "test cases",
+            "stat": "Android · Expo",
+            "description": "A handwriting notes app for Android: pens, highlighter, eraser and lasso on a Skia canvas, PDF import and vector-PDF export. Three native modules (low-latency ink, pen events, ink recognition) sit behind a web preview where the mouse draws like a pen.",
+            "tags": [
+              "React Native",
+              "Expo",
+              "Skia",
+              "Reanimated",
+              "Kotlin"
+            ],
+            "links": []
           },
           {
-            "label": "Source",
-            "href": "https://github.com/abhishekkumar08/sales-pipeline"
+            "name": "PocketLedger",
+            "figure": "337",
+            "figureLabel": "test cases",
+            "stat": "Flutter · offline-first",
+            "description": "An offline-first personal-finance tracker in Flutter: Riverpod for state, Drift for the local database, go_router for navigation and fl_chart for the reports, with a merchant-name cleaner behind the categories.",
+            "tags": [
+              "Flutter",
+              "Dart",
+              "Riverpod",
+              "Drift"
+            ],
+            "links": []
           }
         ]
       },
       {
-        "name": "Razorpay Hackathon",
-        "stat": "4th of 200+ teams",
-        "description": "An e-commerce site that lets local artisans and small businesses sell their goods online, with checkout through the Razorpay Payments API.",
-        "tags": [
-          "React",
-          "Node",
-          "Express",
-          "Razorpay API"
-        ],
-        "links": [
+        "name": "AI and developer tools",
+        "hue": 35,
+        "blurb": "Tools that make engineering work faster to do and easier to check.",
+        "items": [
           {
-            "label": "Live",
-            "href": "https://razorpay-hackathon.vercel.app"
+            "name": "DocQA",
+            "figure": "2",
+            "figureLabel": "answer strategies",
+            "stat": "Fully local RAG",
+            "description": "A private PDF question-and-answer platform with no cloud calls. Retrieval combines dense search and BM25, fuses the results and reranks them with a cross-encoder. Answers stream back as generative or extractive, with per-user isolation and async ingestion.",
+            "tags": [
+              "FastAPI",
+              "LlamaIndex",
+              "Qdrant",
+              "Ollama",
+              "React"
+            ],
+            "links": []
           },
           {
-            "label": "Source",
-            "href": "https://github.com/abhishekkumar08/Razorpay_Hackathon"
+            "name": "Speck",
+            "figure": "335",
+            "figureLabel": "test cases",
+            "stat": "Spec-driven development",
+            "description": "A web app for spec-driven development that drives the Claude CLI: requirements, design and tasks live as documents, with a Monaco editor, a terminal and live diagrams alongside.",
+            "tags": [
+              "React",
+              "Express",
+              "Monaco",
+              "xterm",
+              "Mermaid"
+            ],
+            "links": []
+          },
+          {
+            "name": "flowprobe",
+            "figure": "~12",
+            "figureLabel": "audit rule modules",
+            "stat": "UI flow testing",
+            "description": "Crawls a logged-in web app, records every flow it finds, and replays them against another environment. An audit mode scores screens against a set of interface rules such as clipping, undo symmetry and hover feedback.",
+            "tags": [
+              "Node",
+              "Puppeteer",
+              "React",
+              "Vite"
+            ],
+            "links": []
+          },
+          {
+            "name": "Razor Loop",
+            "figure": "4",
+            "figureLabel": "voice engines",
+            "stat": "Doc to video",
+            "description": "Turns a long document into a narrated whiteboard-style explainer video from an editable script, then publishes it to a short-video feed with likes and comments.",
+            "tags": [
+              "Remotion",
+              "Express",
+              "Postgres",
+              "Text-to-speech"
+            ],
+            "links": []
           }
         ]
       },
       {
-        "name": "Darpan",
-        "stat": "WebRTC, peer to peer",
-        "description": "Browser-to-browser video calling: share an ID, the other person calls, and audio and video stream directly between the two browsers.",
-        "tags": [
-          "React",
-          "WebRTC",
-          "PeerJS",
-          "Material UI"
-        ],
-        "links": [
+        "name": "Games and experiments",
+        "hue": 280,
+        "blurb": "Projects where the interesting part is the rendering.",
+        "items": [
           {
-            "label": "Live",
-            "href": "https://darpan-video-chat.netlify.app/"
+            "name": "The Hollow Crown",
+            "home": true,
+            "image": "/projects/hollow-crown.jpg",
+            "imageAlt": "A 3D scene on the Ashen Ghats: the hero walks toward lit pyres under a banyan tree between marigold garlands.",
+            "stat": "7 regions · 3D + 2D",
+            "description": "A browser RPG set on the ghats of Varanasi, with a 2D Phaser game and a full 3D Three.js build across seven regions. A validator checks that every map, quest and boss is reachable, and the pixel art is drawn in code.",
+            "tags": [
+              "Three.js",
+              "Phaser",
+              "TypeScript",
+              "Vite"
+            ],
+            "links": []
           },
           {
-            "label": "Source",
-            "href": "https://github.com/abhishekkumar08/Darpan-video-chat-app"
+            "name": "Kinora",
+            "image": "/projects/kinora.jpg",
+            "imageAlt": "The Kinora home screen: a hero banner for a fictional series, nav tabs and a Trending Now row.",
+            "stat": "HLS + DRM",
+            "description": "A streaming-app interface study on a fictional catalog: profiles, kids profiles, My List, continue watching, hover previews and adaptive HLS playback, including ClearKey-protected streams.",
+            "tags": [
+              "React",
+              "Vite",
+              "hls.js",
+              "DRM"
+            ],
+            "links": []
+          },
+          {
+            "name": "The Payment Universe",
+            "figure": "3D",
+            "figureLabel": "scroll-driven",
+            "stat": "Three.js · scroll",
+            "description": "A scroll-driven flight through a procedural galaxy and the solar system, ending at a ray-traced black hole. Planets are particle clouds coloured from NASA and USGS maps.",
+            "tags": [
+              "Three.js",
+              "GLSL",
+              "Lenis",
+              "Vite"
+            ],
+            "links": [
+              {
+                "label": "Open",
+                "href": "/universe/"
+              }
+            ]
+          },
+          {
+            "name": "This site and blog",
+            "figure": "3",
+            "figureLabel": "languages",
+            "stat": "Vite · Astro · 3 languages",
+            "description": "This portfolio is a static page rendered from one content file. The engineering blog runs on Astro in English, Hindi and Hinglish, with an SSR explainer that has five architecture diagrams.",
+            "tags": [
+              "Vite",
+              "Astro",
+              "MDX",
+              "i18n"
+            ],
+            "links": []
+          }
+        ]
+      },
+      {
+        "name": "Earlier work",
+        "hue": 210,
+        "blurb": "Shipped and live.",
+        "items": [
+          {
+            "name": "Sales Pipeline",
+            "home": true,
+            "image": "/projects/sales-pipeline.jpg",
+            "imageAlt": "The Sales Pipeline screen: stage counts across the top and a table of deals with stage, age and stuck status.",
+            "stat": "50K deals · 73 tests",
+            "description": "A keyboard-driven pipeline screen for 20 reps sharing about 50,000 deals: a prioritised Today list, visible save state with retry and undo, live teammate edits that never reorder what you are looking at, and bulk moves by filter.",
+            "tags": [
+              "React",
+              "TypeScript",
+              "Redux Toolkit",
+              "Playwright"
+            ],
+            "links": [
+              {
+                "label": "Live",
+                "href": "https://sales-pipeline-beryl.vercel.app"
+              },
+              {
+                "label": "Source",
+                "href": "https://github.com/abhishekkumar08/sales-pipeline"
+              }
+            ]
+          },
+          {
+            "name": "Razorpay Hackathon",
+            "figure": "4th",
+            "figureLabel": "of 200+ teams",
+            "stat": "4th of 200+ teams",
+            "description": "An e-commerce site that lets local artisans and small businesses sell their goods online, with checkout through the Razorpay Payments API.",
+            "tags": [
+              "React",
+              "Node",
+              "Express",
+              "Razorpay API"
+            ],
+            "links": [
+              {
+                "label": "Live",
+                "href": "https://razorpay-hackathon.vercel.app"
+              },
+              {
+                "label": "Source",
+                "href": "https://github.com/abhishekkumar08/Razorpay_Hackathon"
+              }
+            ]
+          },
+          {
+            "name": "Darpan",
+            "figure": "P2P",
+            "figureLabel": "WebRTC video",
+            "stat": "WebRTC, peer to peer",
+            "description": "Browser-to-browser video calling: share an ID, the other person calls, and audio and video stream directly between the two browsers.",
+            "tags": [
+              "React",
+              "WebRTC",
+              "PeerJS",
+              "Material UI"
+            ],
+            "links": [
+              {
+                "label": "Live",
+                "href": "https://darpan-video-chat.netlify.app/"
+              },
+              {
+                "label": "Source",
+                "href": "https://github.com/abhishekkumar08/Darpan-video-chat-app"
+              }
+            ]
           }
         ]
       }
-    ]
+    ],
+    "credits": "Screenshots: Kinora uses stock photographs from Picsum (Unsplash licence) and clips from the Blender Foundation's open movies (CC BY 3.0). The Hollow Crown uses CC0 models and textures from Quaternius and Poly Haven."
   },
   "contact": {
     "label": "Contact",

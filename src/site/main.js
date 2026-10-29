@@ -1,7 +1,8 @@
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 
-document.getElementById("yr").textContent = new Date().getFullYear();
+const yr = document.getElementById("yr");
+if (yr) yr.textContent = new Date().getFullYear();
 
 // Reveal on scroll
 const revealEls = document.querySelectorAll(".reveal");
@@ -64,25 +65,27 @@ window.addEventListener(
 window.addEventListener("resize", updateTimeline);
 updateTimeline();
 
-// Section index overlay
+// Section index overlay (main page only)
 const indexBtn = document.getElementById("index-btn");
 const indexEl = document.getElementById("index");
-const closeBtn = indexEl.querySelector(".index-close");
-function setIndex(open) {
-  indexEl.hidden = !open;
-  indexBtn.setAttribute("aria-expanded", String(open));
-  document.body.style.overflow = open ? "hidden" : "";
-  if (open) indexEl.querySelector("a").focus();
-  else indexBtn.focus();
+if (indexBtn && indexEl) {
+  const closeBtn = indexEl.querySelector(".index-close");
+  const setIndex = (open) => {
+    indexEl.hidden = !open;
+    indexBtn.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) indexEl.querySelector("a").focus();
+    else indexBtn.focus();
+  };
+  indexBtn.addEventListener("click", () => setIndex(indexEl.hidden));
+  closeBtn.addEventListener("click", () => setIndex(false));
+  indexEl.addEventListener("click", (e) => {
+    if (e.target.closest("a")) setIndex(false);
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !indexEl.hidden) setIndex(false);
+  });
 }
-indexBtn.addEventListener("click", () => setIndex(indexEl.hidden));
-closeBtn.addEventListener("click", () => setIndex(false));
-indexEl.addEventListener("click", (e) => {
-  if (e.target.closest("a")) setIndex(false);
-});
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !indexEl.hidden) setIndex(false);
-});
 
 // Hero galaxy: loaded after first paint; the page is complete without it
 const canvas = document.getElementById("hero-canvas");

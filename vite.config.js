@@ -5,18 +5,20 @@ import { pathToFileURL } from "node:url";
 
 const root = import.meta.dirname;
 const mainHtml = resolve(root, "index.html");
+const projectsHtml = resolve(root, "projects/index.html");
 
-// Renders src/site/content.json into the main page (body + SEO head + JSON-LD) at build and dev time.
+// Renders src/site/content.json into the main page and the projects page (body + SEO head + JSON-LD) at build and dev time.
 function siteHtml() {
   return {
     name: "site-html",
     transformIndexHtml: {
       order: "pre",
       async handler(html, ctx) {
-        if (ctx.filename !== mainHtml) return html;
-        const { renderSite } = await import(`${pathToFileURL(resolve(root, "src/site/render.js")).href}?t=${Date.now()}`);
+        const page = ctx.filename === mainHtml ? "renderSite" : ctx.filename === projectsHtml ? "renderProjectsPage" : null;
+        if (!page) return html;
+        const render = await import(`${pathToFileURL(resolve(root, "src/site/render.js")).href}?t=${Date.now()}`);
         const content = JSON.parse(readFileSync(resolve(root, "src/site/content.json"), "utf8"));
-        const { head, body } = renderSite(content);
+        const { head, body } = render[page](content);
         return html.replace("<!--SITE_HEAD-->", head).replace("<!--SITE_BODY-->", body);
       },
     },
@@ -33,7 +35,7 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 700,
     rollupOptions: {
-      input: { main: mainHtml, universe: resolve(root, "universe/index.html") },
+      input: { main: mainHtml, projects: projectsHtml, universe: resolve(root, "universe/index.html") },
       output: { manualChunks: (id) => (id.includes("node_modules/three/") ? "three" : undefined) },
     },
   },

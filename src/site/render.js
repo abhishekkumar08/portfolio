@@ -93,25 +93,41 @@ function renderRole(r) {
       </li>`;
 }
 
+const skillTenure = (i) => (i.since ? `since ${i.since}` : `${i.years}+ yr${i.years > 1 ? "s" : ""}`);
+
 function renderSkillGroup(g) {
   const items = g.items
     .map(
       (i) =>
-        `<li><span class="skill-name">${esc(i.name)}</span><span class="skill-years">${i.years}+ yr${i.years > 1 ? "s" : ""}</span><span class="skill-bar" style="--w:${Math.min(100, Math.round((i.years / 6) * 100))}%"></span></li>`,
+        `<li><span class="skill-name">${esc(i.name)}</span><span class="skill-years">${skillTenure(i)}</span><span class="skill-bar" style="--w:${i.since ? 8 : Math.min(100, Math.round((i.years / 6) * 100))}%"></span></li>`,
     )
     .join("");
   return `<div class="skill-group reveal"><h3>${esc(g.name)}</h3><ul>${items}</ul></div>`;
 }
 
-function renderProject(p) {
-  const links = p.links.map((l) => `<a class="link-pill" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
+function renderCover(p, hue) {
+  if (p.image) {
+    return `<div class="cover"><img src="${esc(p.image)}" alt="${esc(p.imageAlt || "")}" width="1200" height="667" loading="lazy" decoding="async" /></div>`;
+  }
+  return `<div class="cover cover-stat" style="--hue:${hue}" aria-hidden="true"><span class="cover-figure">${esc(p.figure)}</span><span class="cover-caption">${esc(p.figureLabel)}</span></div>`;
+}
+
+function renderProject(p, hue) {
+  const links = p.links
+    .map((l) => `<a class="link-pill" href="${esc(l.href)}"${l.href.startsWith("/") ? "" : ' target="_blank" rel="noopener"'}>${esc(l.label)} ↗</a>`)
+    .join("");
   return `<li class="project reveal">
+        ${renderCover(p, hue)}
+        <div class="project-body">
         <div class="project-head"><h3>${esc(p.name)}</h3><span class="chip">${esc(p.stat)}</span></div>
         <p>${esc(p.description)}</p>
         <ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-        <div class="project-links">${links}</div>
+        ${links ? `<div class="project-links">${links}</div>` : ""}
+        </div>
       </li>`;
 }
+
+const homeProjects = (c) => c.projects.groups.flatMap((g) => g.items.filter((i) => i.home).map((i) => ({ ...i, hue: g.hue })));
 
 export function renderSite(c) {
   const s = c.site;
@@ -133,6 +149,7 @@ export function renderSite(c) {
     <header class="bar">
       <a class="mark-link" href="#top" aria-label="${esc(s.name)}, back to top"><span class="mark">${esc(s.initials)}</span><span class="bar-name">${esc(s.name)}</span></a>
       <nav class="bar-nav" aria-label="Primary">
+        <a href="${esc(c.projects.allHref)}">Projects</a>
         <a href="${esc(s.resume)}" target="_blank" rel="noopener">Résumé ↗</a>
         <a href="${esc(s.universe)}">Universe ↗</a>
         <button id="index-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="index">Index</button>
@@ -201,8 +218,9 @@ export function renderSite(c) {
             <h2>${esc(c.projects.heading)}</h2>
           </div>
           <ul class="projects">
-      ${c.projects.items.map(renderProject).join("\n      ")}
+      ${homeProjects(c).map((p) => renderProject(p, p.hue)).join("\n      ")}
           </ul>
+          <div class="more reveal"><a class="btn primary" href="${esc(c.projects.allHref)}">${esc(c.projects.allLabel)} →</a></div>
         </div>
       </section>
 
@@ -233,4 +251,96 @@ export function renderSite(c) {
     </footer>`;
 
   return { head: renderHead(c), body };
+}
+
+
+export function renderProjectsPage(c) {
+  const s = c.site;
+  const P = c.projects;
+  const url = `${s.url}projects/`;
+  const title = `Projects | ${s.name}`;
+  const description = `Products, tools and games built by ${s.name}: an interview-prep platform, a personal-finance suite, a design system, a handwriting-notes app, AI developer tools and a 3D browser game.`;
+  const names = P.groups.flatMap((g) => g.items.map((i) => i.name));
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#page`,
+    url,
+    name: title,
+    description,
+    isPartOf: { "@id": `${s.url}#website` },
+    about: { "@id": `${s.url}#person` },
+    mainEntity: { "@type": "ItemList", itemListElement: names.map((n, k) => ({ "@type": "ListItem", position: k + 1, name: n })) },
+  };
+  const head = `<title>${esc(title)}</title>
+    <meta name="description" content="${esc(description)}" />
+    <link rel="canonical" href="${esc(url)}" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="author" content="${esc(s.name)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="${esc(s.name)}" />
+    <meta property="og:url" content="${esc(url)}" />
+    <meta property="og:title" content="${esc(title)}" />
+    <meta property="og:description" content="${esc(description)}" />
+    <meta property="og:image" content="${esc(s.url)}og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+
+  const groupNav = P.groups.map((g, k) => `<li><a href="#g${k}">${esc(g.name)}</a></li>`).join("");
+  const groups = P.groups
+    .map(
+      (g, k) => `<section id="g${k}" class="section group-section">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <h2>${esc(g.name)}</h2>
+            <p class="note">${esc(g.blurb)}</p>
+          </div>
+          <ul class="projects">
+      ${g.items.map((p) => renderProject(p, g.hue)).join("\n      ")}
+          </ul>
+        </div>
+      </section>`,
+    )
+    .join("\n      ");
+
+  const body = `<a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <a class="mark-link" href="/" aria-label="${esc(s.name)}, portfolio home"><span class="mark">${esc(s.initials)}</span><span class="bar-name">${esc(s.name)}</span></a>
+      <nav class="bar-nav" aria-label="Primary">
+        <a href="/">Portfolio</a>
+        <a href="${esc(s.resume)}" target="_blank" rel="noopener">Résumé ↗</a>
+        <a href="${esc(s.universe)}">Universe ↗</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="wrap">
+          <h1>${esc(P.pageHeading)}</h1>
+          <p class="lede">${esc(P.pageIntro)}</p>
+          <ul class="jump" aria-label="Project groups">${groupNav}</ul>
+        </div>
+      </section>
+      ${groups}
+      <section class="section contact">
+        <div class="wrap reveal">
+          <h2>Want to build something together?</h2>
+          <p class="contact-body">${esc(c.contact.body)}</p>
+          <div class="contact-links">
+            <a class="btn primary" href="mailto:${esc(s.email)}">Email me →</a>
+            <a class="btn ghost" href="${esc(s.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn ghost" href="/">Back to portfolio</a>
+          </div>
+          <p class="small">${esc(P.credits)}</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <span>© <span id="yr"></span> ${esc(s.name)}</span>
+        <a href="${esc(s.universe)}">Enter the universe ↗</a>
+      </div>
+    </footer>`;
+  return { head, body };
 }
