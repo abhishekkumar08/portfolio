@@ -228,6 +228,9 @@ ul, ol { padding: 0; list-style: none; }
 .projects > .project:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
 .projects > .project:last-child:nth-child(odd) > .cover { flex: 0 0 42%; aspect-ratio: auto; }
 .projects > .project:last-child:nth-child(odd) > .cover-stat { justify-content: center; }
+.highlights { display: flex; flex-direction: column; gap: 8px; }
+.highlights li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.highlights li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.8; }
 .more { margin-top: 40px; display: flex; justify-content: center; }
 .link-pill {
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-decoration: none; color: var(--accent);
