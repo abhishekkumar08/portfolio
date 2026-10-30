@@ -21,7 +21,7 @@ function siteHtml() {
         const render = await import(`${pathToFileURL(resolve(root, "src/site/render.js")).href}?t=${Date.now()}`);
         const content = JSON.parse(readFileSync(resolve(root, "src/site/content.json"), "utf8"));
         if (isUniverse) {
-          return html.replace("<!--PROJECT_GRID-->", render.renderProjectGrid(content)).replace("<!--PROJECT_MIN-->", render.renderProjectMin(content));
+          return html.replace("<!--PROJECT_GRID-->", render.renderProjectGrid(content)).replace("<!--PROJECT_MIN-->", render.renderProjectMin(content)).replace("<!--AWARDS-->", render.renderAwardList(content));
         }
         const { head, body } = render[page](content);
         return html.replace("<!--SITE_HEAD-->", head).replace("<!--SITE_BODY-->", body);

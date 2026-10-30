@@ -137,6 +137,20 @@ body {
 .pgrid-note a { color: var(--accent); text-decoration: none; }
 .pgrid-note a:hover { text-decoration: underline; }
 
+/* Recognition */
+.awards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 30px auto 6px; max-width: 880px; list-style: none; padding: 0; text-align: left; pointer-events: auto; }
+.award { display: flex; gap: 14px; padding: 20px 22px 22px; border-radius: 16px; background: rgba(5, 8, 18, 0.62); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.07); list-style: none; }
+.award-star { color: #ffd9a0; font-size: 17px; line-height: 1.5; }
+.award h3 { font-family: var(--font-serif); font-weight: 600; font-size: 22px; line-height: 1.15; color: #f1f4ff; }
+.award-ctx { margin-top: 4px; font-size: 13px; color: #ffd9a0; }
+.award p:last-child { margin-top: 10px; font-size: 14.5px; line-height: 1.55; color: #c5cee6; }
+@media (max-width: 800px) { .awards { grid-template-columns: 1fr; } }
+
+.center-panel .recognition, .center-panel .foot { text-shadow: 0 1px 12px rgba(2, 3, 10, 0.95), 0 0 3px rgba(2, 3, 10, 0.9); }
+.center-panel .award { padding: 16px 20px 18px; }
+.center-panel .award h3 { font-size: 20px; }
+.center-panel .award p:last-child { font-size: 14px; }
+
 /* Reveal */
 .panel .kicker, .panel .stop-label, .panel .display, .panel .lede,
 .panel .body, .panel .tags, .panel .links, .panel .scroll-hint, .panel .foot,
@@ -283,6 +297,7 @@ body {
   padding: 11px 20px;
   border: 1px solid rgba(255,255,255,0.18);
   border-radius: 10px;
+  background: rgba(5, 8, 18, 0.7);
   transition: border-color 0.2s, color 0.2s;
 }
 .links a:hover { border-color: var(--accent); color: var(--accent); }

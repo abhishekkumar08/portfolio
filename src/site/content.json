@@ -1082,6 +1082,18 @@
     "heading": "Open to senior frontend and frontend-platform roles.",
     "body": "If you are building something where reliability and speed of delivery matter, I would like to hear about it.",
     "education": "B.Tech, Computer Science Engineering — Bakhtiyarpur College of Engineering, 2018–2022 · CGPA 8.25",
-    "recognition": "Tesla Award nomination for the Blade v12 migration · 4th of 200+ teams in a Razorpay hackathon"
+    "recognition": "Tesla Award nomination for the Blade v12 migration · 4th of 200+ teams in a Razorpay hackathon",
+    "awards": [
+      {
+        "title": "Tesla Award nomination",
+        "context": "Blade v12 migration",
+        "text": "Nominated for leading the Blade v12 design-system migration of a live admin app with 500+ files. Codemods handled the mechanical rewrites and I resolved the ambiguous APIs by hand, with no feature freeze, a 20% smaller bundle and zero teams blocked."
+      },
+      {
+        "title": "4th of 200+ teams",
+        "context": "Razorpay hackathon",
+        "text": "Placed fourth among more than 200 teams by building a marketplace where local artisans and small businesses sell their goods online, with checkout on the Razorpay Payments API."
+      }
+    ]
   }
 }

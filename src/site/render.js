@@ -128,6 +128,13 @@ function renderProject(p, hue, detail = false) {
       </li>`;
 }
 
+function renderAwards(c, cls) {
+  const items = c.contact.awards
+    .map((a) => `<li class="award"><span class="award-star" aria-hidden="true">★</span><div><h3>${esc(a.title)}</h3><p class="award-ctx">${esc(a.context)}</p><p>${esc(a.text)}</p></div></li>`)
+    .join("");
+  return `<ul class="${cls}" aria-label="Recognition">${items}</ul>`;
+}
+
 const homeProjects = (c) => c.projects.groups.flatMap((g) => g.items.filter((i) => i.home).map((i) => ({ ...i, hue: g.hue })));
 
 export function renderSite(c) {
@@ -238,7 +245,7 @@ export function renderSite(c) {
               <a class="btn ghost" href="${esc(s.resume)}" target="_blank" rel="noopener">Résumé ↗</a>
             </div>
             <p class="small">${esc(c.contact.education)}</p>
-            <p class="small">${esc(c.contact.recognition)}</p>
+            ${renderAwards(c, "awards")}
           </div>
         </div>
       </section>
@@ -350,6 +357,10 @@ export function renderProjectsPage(c) {
 const allProjects = (c) => c.projects.groups.flatMap((g) => g.items.filter((i) => !i.self).map((i) => ({ ...i, group: g.name })));
 
 // Compact project grid for the 3D page's Projects card.
+export function renderAwardList(c) {
+  return renderAwards(c, "awards");
+}
+
 export function renderProjectGrid(c) {
   const items = allProjects(c);
   const tiles = items
