@@ -105,3 +105,6 @@ if (canvas && hasWebGL()) {
   if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 1500 });
   else setTimeout(start, 400);
 }
+
+// WebMCP: tools for in-browser AI agents, only where the browser supports it
+if ("modelContext" in document || "modelContext" in navigator) import("./webmcp.js").catch(() => {});

@@ -665,3 +665,5 @@ if (renderer) {
     setTimeout(() => l.classList.add("hidden"), 400);
   });
 }
+
+if ("modelContext" in document || "modelContext" in navigator) import("./site/webmcp.js").catch(() => {});
