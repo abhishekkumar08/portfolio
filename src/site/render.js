@@ -158,7 +158,7 @@ export function renderSite(c) {
       <a class="mark-link" href="#top" aria-label="${esc(s.name)}, back to top"><span class="mark">${esc(s.initials)}</span><span class="bar-name">${esc(s.name)}</span></a>
       <nav class="bar-nav" aria-label="Primary">
         <a href="${esc(c.projects.allHref)}">Projects</a>
-        <a href="${esc(s.resume)}" target="_blank" rel="noopener">Résumé ↗</a>
+        <a class="nav-opt" href="${esc(s.resume)}" target="_blank" rel="noopener">Résumé ↗</a>
         <a href="${esc(s.universe)}">Universe ↗</a>
         <button id="index-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="index">Index</button>
       </nav>
@@ -316,7 +316,7 @@ export function renderProjectsPage(c) {
       <a class="mark-link" href="/" aria-label="${esc(s.name)}, portfolio home"><span class="mark">${esc(s.initials)}</span><span class="bar-name">${esc(s.name)}</span></a>
       <nav class="bar-nav" aria-label="Primary">
         <a href="/">Portfolio</a>
-        <a href="${esc(s.resume)}" target="_blank" rel="noopener">Résumé ↗</a>
+        <a class="nav-opt" href="${esc(s.resume)}" target="_blank" rel="noopener">Résumé ↗</a>
         <a href="${esc(s.universe)}">Universe ↗</a>
       </nav>
     </header>

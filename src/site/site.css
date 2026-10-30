@@ -58,6 +58,14 @@ ul, ol { padding: 0; list-style: none; }
   transition: color 0.2s;
 }
 .bar-nav a:hover, .bar-nav button:hover { color: #fff; }
+.bar-nav a, .bar-nav button { white-space: nowrap; }
+.mark-link { flex: none; }
+@media (max-width: 900px) {
+  .bar { gap: 12px; }
+  .bar-nav { gap: 16px; }
+  .bar-nav a, .bar-nav button { font-size: 11px; letter-spacing: 0.08em; }
+  .bar-name { letter-spacing: 0.14em; }
+}
 
 /* Index overlay */
 .index {
@@ -299,6 +307,10 @@ ul, ol { padding: 0; list-style: none; }
   .hero h1 { max-width: none; }
   .project-body { padding: 20px 22px 24px; }
   .cover-stat { padding: 22px; }
+}
+
+@media (max-width: 560px) {
+  .bar-nav .nav-opt { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
