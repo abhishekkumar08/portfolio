@@ -419,7 +419,8 @@
               "Playwright",
               "Kasumi"
             ],
-            "links": []
+            "links": [],
+            "short": "Interview-prep workspace: practice, 62 guides, an AI mock interviewer and a study plan."
           },
           {
             "name": "MoneyWise",
@@ -441,7 +442,8 @@
                 "label": "Source",
                 "href": "https://github.com/abhishekkumar08/bill-reader-suite"
               }
-            ]
+            ],
+            "short": "Local-first finance suite: six apps on one Fastify API."
           },
           {
             "name": "Kasumi design system",
@@ -457,22 +459,90 @@
               "TypeScript",
               "Accessibility"
             ],
-            "links": []
+            "links": [],
+            "short": "Glass-first React design system with 81 components."
+          }
+        ]
+      },
+      {
+        "name": "YAC products",
+        "hue": 190,
+        "blurb": "Five product prototypes on one design system, each with its own backend and tests. Working names; all data is fictional.",
+        "items": [
+          {
+            "name": "YAC CRM",
+            "figure": "208",
+            "figureLabel": "test cases",
+            "stat": "Web + iOS",
+            "description": "A CRM modelled on the big enterprise suites: accounts, contacts, leads, an opportunity pipeline board, quotes and price books, cases, Chatter, approval processes, reports and a Setup area for objects, fields and sharing. A native iOS app on Expo talks to the same API.",
+            "tags": [
+              "React",
+              "Node",
+              "Expo",
+              "Kasumi"
+            ],
+            "links": [],
+            "short": "CRM with pipeline, quotes, cases and approvals, plus an iOS app."
           },
           {
-            "name": "YAC suite",
-            "figure": "5",
-            "figureLabel": "products",
-            "stat": "5 products · 650+ tests",
-            "description": "Five product prototypes, most on the same design system: a CRM with pipeline, quotes, cases and approvals; video meetings on a mediasoup SFU with captions and breakout rooms; a stays marketplace with a map; a music app; and an infinite-canvas whiteboard and diagram editor.",
+            "name": "YAC Meet",
+            "figure": "167",
+            "figureLabel": "test cases",
+            "stat": "Video on an SFU",
+            "description": "Browser video meetings on a mediasoup media server: a lobby with camera preview, screen share, a shared whiteboard, live captions, recordings, polls, Q&A, reactions, breakout rooms and host controls.",
             "tags": [
               "React",
               "Node",
               "mediasoup",
-              "Fastify",
-              "Leaflet"
+              "WebRTC"
             ],
-            "links": []
+            "links": [],
+            "short": "Video meetings with captions, whiteboard and breakout rooms."
+          },
+          {
+            "name": "YAC Stays",
+            "figure": "74",
+            "figureLabel": "test cases",
+            "stat": "Marketplace",
+            "description": "A short-stay rental marketplace with a hosting side: homes, experiences and services on a map, with fictional listings and generated illustrations.",
+            "tags": [
+              "React",
+              "Fastify",
+              "Leaflet",
+              "Kasumi"
+            ],
+            "links": [],
+            "short": "Short-stay rental marketplace with host tools and a map."
+          },
+          {
+            "name": "YAC Tunes",
+            "figure": "55",
+            "figureLabel": "generated songs",
+            "stat": "Generated audio",
+            "description": "A local music-streaming app with a library panel, player bar, queue and playlists. Every artist and song is invented, and the audio is generated on the machine with ffmpeg.",
+            "tags": [
+              "React",
+              "Fastify",
+              "SQLite",
+              "ffmpeg"
+            ],
+            "links": [],
+            "short": "Music app with a queue and playlists; the audio is generated."
+          },
+          {
+            "name": "YAC Canvas",
+            "figure": "145",
+            "figureLabel": "test cases",
+            "stat": "Whiteboard + diagrams",
+            "description": "An infinite canvas that is a hand-drawn whiteboard, a diagram editor and a UI design tool in one, with live sync between browsers and boards saved as JSON files.",
+            "tags": [
+              "TypeScript",
+              "roughjs",
+              "WebSocket",
+              "Kasumi"
+            ],
+            "links": [],
+            "short": "Infinite canvas: whiteboard, diagram editor and UI design tool."
           }
         ]
       },
@@ -495,7 +565,8 @@
               "Reanimated",
               "Kotlin"
             ],
-            "links": []
+            "links": [],
+            "short": "Handwriting notes for Android on a Skia ink canvas."
           },
           {
             "name": "PocketLedger",
@@ -509,7 +580,8 @@
               "Riverpod",
               "Drift"
             ],
-            "links": []
+            "links": [],
+            "short": "Offline-first finance tracker in Flutter."
           }
         ]
       },
@@ -531,7 +603,8 @@
               "Ollama",
               "React"
             ],
-            "links": []
+            "links": [],
+            "short": "Fully local PDF Q&A with hybrid retrieval and reranking."
           },
           {
             "name": "Speck",
@@ -546,7 +619,8 @@
               "xterm",
               "Mermaid"
             ],
-            "links": []
+            "links": [],
+            "short": "Spec-driven development app that drives the Claude CLI."
           },
           {
             "name": "flowprobe",
@@ -560,7 +634,8 @@
               "React",
               "Vite"
             ],
-            "links": []
+            "links": [],
+            "short": "Crawls a web app and replays every flow on another environment."
           },
           {
             "name": "Razor Loop",
@@ -574,7 +649,8 @@
               "Postgres",
               "Text-to-speech"
             ],
-            "links": []
+            "links": [],
+            "short": "Turns a document into a narrated whiteboard explainer video."
           }
         ]
       },
@@ -596,7 +672,8 @@
               "TypeScript",
               "Vite"
             ],
-            "links": []
+            "links": [],
+            "short": "Browser RPG on the Varanasi ghats, in 2D and 3D."
           },
           {
             "name": "Kinora",
@@ -610,7 +687,8 @@
               "hls.js",
               "DRM"
             ],
-            "links": []
+            "links": [],
+            "short": "Streaming-app UI study with HLS playback and DRM."
           },
           {
             "name": "The Payment Universe",
@@ -629,7 +707,9 @@
                 "label": "Open",
                 "href": "/universe/"
               }
-            ]
+            ],
+            "short": "This scroll-driven journey.",
+            "self": true
           },
           {
             "name": "This site and blog",
@@ -643,7 +723,9 @@
               "MDX",
               "i18n"
             ],
-            "links": []
+            "links": [],
+            "short": "This portfolio and an engineering blog in three languages.",
+            "self": true
           }
         ]
       },
@@ -674,7 +756,8 @@
                 "label": "Source",
                 "href": "https://github.com/abhishekkumar08/sales-pipeline"
               }
-            ]
+            ],
+            "short": "Keyboard-driven pipeline screen for 50,000 deals."
           },
           {
             "name": "Razorpay Hackathon",
@@ -697,7 +780,8 @@
                 "label": "Source",
                 "href": "https://github.com/abhishekkumar08/Razorpay_Hackathon"
               }
-            ]
+            ],
+            "short": "Marketplace for local artisans. 4th of 200+ teams."
           },
           {
             "name": "Darpan",
@@ -720,7 +804,8 @@
                 "label": "Source",
                 "href": "https://github.com/abhishekkumar08/Darpan-video-chat-app"
               }
-            ]
+            ],
+            "short": "Peer-to-peer video calling with WebRTC."
           }
         ]
       }

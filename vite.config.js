@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url";
 const root = import.meta.dirname;
 const mainHtml = resolve(root, "index.html");
 const projectsHtml = resolve(root, "projects/index.html");
+const universeHtml = resolve(root, "universe/index.html");
 
 // Renders src/site/content.json into the main page and the projects page (body + SEO head + JSON-LD) at build and dev time.
 function siteHtml() {
@@ -14,10 +15,14 @@ function siteHtml() {
     transformIndexHtml: {
       order: "pre",
       async handler(html, ctx) {
+        const isUniverse = ctx.filename === universeHtml;
         const page = ctx.filename === mainHtml ? "renderSite" : ctx.filename === projectsHtml ? "renderProjectsPage" : null;
-        if (!page) return html;
+        if (!page && !isUniverse) return html;
         const render = await import(`${pathToFileURL(resolve(root, "src/site/render.js")).href}?t=${Date.now()}`);
         const content = JSON.parse(readFileSync(resolve(root, "src/site/content.json"), "utf8"));
+        if (isUniverse) {
+          return html.replace("<!--PROJECT_GRID-->", render.renderProjectGrid(content)).replace("<!--PROJECT_MIN-->", render.renderProjectMin(content));
+        }
         const { head, body } = render[page](content);
         return html.replace("<!--SITE_HEAD-->", head).replace("<!--SITE_BODY-->", body);
       },

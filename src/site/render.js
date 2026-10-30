@@ -344,3 +344,41 @@ export function renderProjectsPage(c) {
     </footer>`;
   return { head, body };
 }
+
+
+const allProjects = (c) => c.projects.groups.flatMap((g) => g.items.filter((i) => !i.self).map((i) => ({ ...i, group: g.name })));
+
+// Compact project grid for the 3D page's Projects card.
+export function renderProjectGrid(c) {
+  const items = allProjects(c);
+  const tiles = items
+    .map((p) => {
+      const links = p.links
+        .filter((l) => !l.href.startsWith("/"))
+        .map((l) => `<a class="plink" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)
+        .join("");
+      return `<li class="ptile"><h3>${esc(p.name)}</h3><p>${esc(p.short || p.description)}</p><span class="ptags">${p.tags.slice(0, 3).map(esc).join(" · ")}</span>${links ? `<span class="plinks">${links}</span>` : ""}</li>`;
+    })
+    .join("\n            ");
+  return `<ul class="pgrid">
+            ${tiles}
+          </ul>
+          <p class="pgrid-note">${items.length} projects. <a href="${esc(c.projects.allHref)}">See details and screenshots ↗</a></p>`;
+}
+
+// Plain list for the 3D page's text-only "Minimal view".
+export function renderProjectMin(c) {
+  const rows = allProjects(c)
+    .map((p) => {
+      const links = p.links.filter((l) => !l.href.startsWith("/")).map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(" · ");
+      return `<div class="m-job">
+            <div class="m-job-head"><h3>${esc(p.name)}</h3><span>${esc(p.tags.slice(0, 4).join(" · "))}</span></div>
+            <ul><li>${esc(p.description)}${links ? ` ${links}` : ""}</li></ul>
+          </div>`;
+    })
+    .join("\n          ");
+  return `<section class="m-sec">
+          <h2>Projects</h2>
+          ${rows}
+        </section>`;
+}
