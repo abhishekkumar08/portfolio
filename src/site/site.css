@@ -225,6 +225,7 @@ ul, ol { padding: 0; list-style: none; }
 .project:hover { background: #10172b; transform: translateY(-3px); }
 .project-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
 .project h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; color: #f4efe6; }
+.emo { display: inline-block; margin-right: 0.4em; font-size: 0.82em; line-height: 1; vertical-align: 0.04em; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; -webkit-text-fill-color: initial; }
 .chip {
   font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; padding: 6px 11px; border-radius: 999px;
   background: rgba(255, 217, 160, 0.1); color: var(--warm); border: 1px solid rgba(255, 217, 160, 0.25);

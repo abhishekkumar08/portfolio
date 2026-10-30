@@ -105,6 +105,8 @@ function renderSkillGroup(g) {
   return `<div class="skill-group reveal"><h3>${esc(g.name)}</h3><ul>${items}</ul></div>`;
 }
 
+const emo = (p) => (p.emoji ? `<span class="emo" aria-hidden="true">${p.emoji}</span>` : "");
+
 function renderCover(p, hue) {
   if (p.image) {
     return `<div class="cover"><img src="${esc(p.image)}" alt="${esc(p.imageAlt || "")}" width="1200" height="667" loading="lazy" decoding="async" /></div>`;
@@ -119,7 +121,7 @@ function renderProject(p, hue, detail = false) {
   return `<li class="project reveal">
         ${renderCover(p, hue)}
         <div class="project-body">
-        <div class="project-head"><h3>${esc(p.name)}</h3><span class="chip">${esc(p.stat)}</span></div>
+        <div class="project-head"><h3>${emo(p)}${esc(p.name)}</h3><span class="chip">${esc(p.stat)}</span></div>
         <p>${esc(p.description)}</p>
         ${detail && p.highlights ? `<ul class="highlights">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
         <ul class="tags">${(detail && p.stack ? p.stack : p.tags).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
@@ -369,7 +371,7 @@ export function renderProjectGrid(c) {
         .filter((l) => !l.href.startsWith("/"))
         .map((l) => `<a class="plink" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)
         .join("");
-      return `<li class="ptile"><h3>${esc(p.name)}</h3><p class="pdesc">${esc(p.description)}</p>${p.highlights ? `<ul class="phl">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}<p class="plabel">Tech stack</p><ul class="pstack">${(p.stack || p.tags).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${links ? `<span class="plinks">${links}</span>` : ""}</li>`;
+      return `<li class="ptile"><h3>${emo(p)}${esc(p.name)}</h3><p class="pdesc">${esc(p.description)}</p>${p.highlights ? `<ul class="phl">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}<p class="plabel">Tech stack</p><ul class="pstack">${(p.stack || p.tags).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${links ? `<span class="plinks">${links}</span>` : ""}</li>`;
     })
     .join("\n            ");
   return `<ul class="pgrid">
@@ -384,7 +386,7 @@ export function renderProjectMin(c) {
     .map((p) => {
       const links = p.links.filter((l) => !l.href.startsWith("/")).map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(" · ");
       return `<div class="m-job">
-            <div class="m-job-head"><h3>${esc(p.name)}</h3><span>${esc((p.stack || p.tags).join(" · "))}</span></div>
+            <div class="m-job-head"><h3>${emo(p)}${esc(p.name)}</h3><span>${esc((p.stack || p.tags).join(" · "))}</span></div>
             <ul><li>${esc(p.description)}${links ? ` ${links}` : ""}</li>${(p.highlights || []).map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
           </div>`;
     })

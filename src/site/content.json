@@ -437,7 +437,8 @@
               "Four tracks: DSA with 208 problems across four classic sheets; low-level and system design; and front-end with 1,388 quiz questions, 47 machine-coding builds and 11 timed assessments.",
               "Code runs in a sandbox in the browser (JavaScript and TypeScript). An AI interviewer and reviewer score answers, and everything still works when no model is available.",
               "62 long guides, 13 cheatsheets and 51 company loops, backed by about 1,200 test cases across 149 test files."
-            ]
+            ],
+            "emoji": "🎯"
           },
           {
             "name": "MoneyWise",
@@ -480,7 +481,8 @@
               "Six apps (expenses, fuel, split-pay, price tracking, tax filing and a host shell) behind one Fastify API with 18 modules and 38 Prisma models.",
               "Events flow through a transactional outbox into Kafka and an idempotent read model, and DuckDB powers the analytics endpoints.",
               "71 test files and 24 end-to-end specs, field-level encryption, and real-user monitoring in every app."
-            ]
+            ],
+            "emoji": "💸"
           },
           {
             "name": "Kasumi design system",
@@ -511,7 +513,8 @@
               "81 components with design tokens, light and dark themes and two materials (glass and solid), documented in Storybook.",
               "A Tailwind plugin and a Vite plugin wire the tokens into any app, and a script checks WCAG contrast.",
               "Ships with three small packages the apps share: Inkan (auth), Mimamori (real-user monitoring) and Soroban (rupee-first money formatting)."
-            ]
+            ],
+            "emoji": "🎨"
           }
         ]
       },
@@ -547,7 +550,8 @@
               "Accounts, contacts, leads, an opportunity pipeline board, products, price books and quotes, campaigns, cases, tasks and events.",
               "Chatter-style posts and follows, approval processes, email templates, multiple currencies, reports, dashboards and forecasts.",
               "A Setup area for objects, fields, layouts, rules, roles and sharing. A native iOS app on Expo uses the same REST API."
-            ]
+            ],
+            "emoji": "🤝"
           },
           {
             "name": "Atsumari",
@@ -576,7 +580,8 @@
               "Instant, scheduled and personal meetings with a lobby that previews your camera and microphone.",
               "Screen share, a shared whiteboard, live captions, recordings, chat, polls, Q&A, reactions and breakout rooms.",
               "Video flows through a mediasoup media server on the same machine, with a local TURN relay as a fallback."
-            ]
+            ],
+            "emoji": "🎥"
           },
           {
             "name": "Yado",
@@ -602,7 +607,8 @@
               "Homes, experiences and services, with a hosting side for listing and managing them.",
               "Search on a Leaflet map with fictional hosts, guests, listings and reviews.",
               "Every photo is a generated illustration, and the code has 74 test cases."
-            ]
+            ],
+            "emoji": "🏡"
           },
           {
             "name": "Loopline",
@@ -629,7 +635,8 @@
               "A library panel, player bar, queue, playlists and liked songs.",
               "A seed script renders about 55 songs with ffmpeg; every artist and album is invented.",
               "A Fastify API on SQLite, with 67 test cases."
-            ]
+            ],
+            "emoji": "🎧"
           },
           {
             "name": "Sumi",
@@ -658,7 +665,8 @@
               "Hand-drawn strokes with roughjs and polygon clipping for shape operations on an infinite canvas.",
               "Boards live in the browser (IndexedDB) and save as .yaccanvas JSON files.",
               "A small WebSocket relay syncs boards between browsers live, and the code has 145 test cases."
-            ]
+            ],
+            "emoji": "🖌️"
           }
         ]
       },
@@ -698,7 +706,8 @@
               "Pens, highlighter, eraser and lasso on a Skia canvas, with smooth strokes from perfect-freehand.",
               "Import a PDF and annotate it, then export a vector PDF with pdf-lib while pdf.js renders the pages.",
               "Three native Kotlin modules for low-latency ink, pen events and ink recognition, and 182 test cases."
-            ]
+            ],
+            "emoji": "✍️"
           },
           {
             "name": "PocketLedger",
@@ -726,7 +735,8 @@
               "Works offline: all data lives on the device in a Drift database.",
               "Riverpod handles state, go_router navigation and fl_chart the reports.",
               "337 test cases across 28 test files, including a merchant-name cleaner."
-            ]
+            ],
+            "emoji": "📒"
           }
         ]
       },
@@ -769,7 +779,8 @@
               "Retrieval fuses dense vectors (bge-small in Qdrant) with BM25, then reranks with bge-reranker-base.",
               "Two answer strategies behind one interface: generative, streamed over SSE from a local Ollama model, and extractive.",
               "Per-user collections, async ingestion through an arq worker, JWT auth, Prometheus metrics, four design records and CI."
-            ]
+            ],
+            "emoji": "📄"
           },
           {
             "name": "Speck",
@@ -799,7 +810,8 @@
               "A spec-driven workflow: write requirements, design and tasks as documents, then have the Claude CLI build from them.",
               "A Monaco editor, an embedded terminal and Mermaid diagrams in one web app.",
               "17 test files and about 335 test cases."
-            ]
+            ],
+            "emoji": "📝"
           },
           {
             "name": "flowprobe",
@@ -827,7 +839,8 @@
               "Scans a logged-in web app, clicks every interactive element and records each flow as Chrome DevTools Recorder JSON.",
               "Replays the recordings on another environment and fails on step errors, console errors or same-origin HTTP errors. Destructive actions are blocked by default.",
               "An audit mode scores screens against about a dozen interface rules, with a React UI for config, flows, scans and reports."
-            ]
+            ],
+            "emoji": "🧪"
           },
           {
             "name": "Razor Loop",
@@ -857,7 +870,8 @@
               "The pipeline: document, editable script, text-to-speech, whiteboard render in Remotion, MP4.",
               "Four voice engines (Edge, Kokoro, Polly and macOS say) and a reels-style feed with likes, comments and share links.",
               "About 11,000 lines of code and 61 test cases."
-            ]
+            ],
+            "emoji": "🎬"
           }
         ]
       },
@@ -893,7 +907,8 @@
               "Seven regions, one per chakra, each a data file that a validator checks for reachable maps, quests and bosses.",
               "A 2D Phaser build and a 3D Three.js build set on the real Varanasi ghats, with seven mini-bosses.",
               "About 16,000 lines. Autopilot bots play the main quest through the real game systems to catch regressions."
-            ]
+            ],
+            "emoji": "👑"
           },
           {
             "name": "Kinora",
@@ -920,7 +935,8 @@
               "36 invented titles, profiles including a Kids profile that hides mature titles, My List and continue watching.",
               "Adaptive streaming with hls.js across public test streams and two locally packaged ClearKey DRM streams.",
               "Hover previews on the browse rows, and 11 test cases."
-            ]
+            ],
+            "emoji": "🍿"
           },
           {
             "name": "The Payment Universe",
@@ -941,7 +957,8 @@
               }
             ],
             "short": "This scroll-driven journey.",
-            "self": true
+            "self": true,
+            "emoji": "🪐"
           },
           {
             "name": "This site and blog",
@@ -957,7 +974,8 @@
             ],
             "links": [],
             "short": "This portfolio and an engineering blog in three languages.",
-            "self": true
+            "self": true,
+            "emoji": "📰"
           }
         ]
       },
@@ -1000,7 +1018,8 @@
               "A prioritised Today list for 20 reps sharing about 50,000 deals.",
               "A visible save state with retry and undo, and live teammate edits that never reorder what you are looking at.",
               "Bulk moves by filter, keyboard shortcuts and a command palette, with 61 unit tests and 12 Playwright specs."
-            ]
+            ],
+            "emoji": "📈"
           },
           {
             "name": "Razorpay Hackathon",
@@ -1035,7 +1054,8 @@
               "Local artisans and small businesses list and sell their goods online.",
               "Checkout runs through the Razorpay Payments API.",
               "Placed 4th of 200+ teams."
-            ]
+            ],
+            "emoji": "🏆"
           },
           {
             "name": "Darpan",
@@ -1070,7 +1090,8 @@
               "Share an ID and the other person calls you.",
               "Audio and video stream directly between the two browsers over WebRTC, signalled with PeerJS.",
               "A Material UI front end."
-            ]
+            ],
+            "emoji": "📹"
           }
         ]
       }

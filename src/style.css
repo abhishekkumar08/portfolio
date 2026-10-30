@@ -122,6 +122,7 @@ body {
 .ptile, .phl li, .pstack li { list-style: none; }
 .ptile { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 22px; border-radius: 16px; background: rgba(255, 255, 255, 0.045); transition: background 0.2s; }
 .ptile:hover { background: rgba(124, 198, 255, 0.08); }
+.emo { display: inline-block; margin-right: 0.4em; font-size: 0.8em; line-height: 1; vertical-align: 0.04em; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 .ptile h3 { font-family: var(--font-serif); font-weight: 600; font-size: 24px; line-height: 1.15; color: #f1f4ff; }
 .pdesc { font-size: 15px; line-height: 1.55; color: #d4dbef; }
 .pgrid, .phl, .pstack { list-style: none; margin-left: 0; padding-left: 0; }
@@ -150,6 +151,15 @@ body {
 .center-panel .award { padding: 16px 20px 18px; }
 .center-panel .award h3 { font-size: 20px; }
 .center-panel .award p:last-child { font-size: 14px; }
+
+/* Mobile-only section openers (the dotted 3D titles are too small to carry the start of a section on a phone) */
+.opener-m { display: none; }
+@media (max-width: 720px) {
+  .spacer { display: flex; align-items: center; justify-content: center; }
+  .opener-m { display: block; padding: 0 8vw; text-align: center; text-shadow: 0 2px 24px rgba(2, 3, 10, 0.9); }
+  .opener-m span { font-family: var(--font-serif); font-weight: 600; font-size: clamp(40px, 12vw, 56px); line-height: 1.05; color: #f1f4ff; }
+  .opener-m p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: #c5cee6; }
+}
 
 /* Reveal */
 .panel .kicker, .panel .stop-label, .panel .display, .panel .lede,
@@ -324,7 +334,9 @@ body {
 }
 @media (max-width: 720px) {
   .pgrid { grid-template-columns: 1fr; }
-  .content.card.wide { max-width: 100%; }
+  .content.card.wide { max-width: 100%; padding: 22px 12px; }
+  .content.card.wide > .stop-label, .content.card.wide > .display { padding-inline: 10px; }
+  .ptile { padding: 18px 16px 20px; }
   .chrome { padding: 15px 5vw; }
   .chrome nav { gap: 14px; }
   .chrome nav a:not(.nav-cta) { display: none; } /* keep the Résumé CTA reachable */

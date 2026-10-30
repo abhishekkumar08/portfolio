@@ -564,7 +564,8 @@ if (renderer) {
   const panels = document.querySelectorAll(".panel");
   const io = new IntersectionObserver(
     (entries) => entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("is-visible"); }),
-    { threshold: 0.35 }
+    // Tall panels (the projects grid) can never be 35% on screen, so trigger when the top quarter enters instead.
+    { threshold: 0, rootMargin: "0px 0px -25% 0px" }
   );
   panels.forEach((p) => io.observe(p));
 
