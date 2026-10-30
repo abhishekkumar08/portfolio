@@ -46,40 +46,6 @@ if (renderer) {
 
   // ---- shape generators ----
   const rand = (a, b) => a + Math.random() * (b - a);
-  function sphere(n, r) {
-    const a = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) {
-      const u = Math.random(), v = Math.random();
-      const th = 2 * Math.PI * u, ph = Math.acos(2 * v - 1);
-      const rr = r * (0.85 + Math.random() * 0.15);
-      a[i * 3] = rr * Math.sin(ph) * Math.cos(th);
-      a[i * 3 + 1] = rr * Math.sin(ph) * Math.sin(th);
-      a[i * 3 + 2] = rr * Math.cos(ph);
-    }
-    return a;
-  }
-  function torus(n, R, r) {
-    const a = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) {
-      const u = 2 * Math.PI * Math.random(), v = 2 * Math.PI * Math.random();
-      a[i * 3] = (R + r * Math.cos(v)) * Math.cos(u);
-      a[i * 3 + 1] = (R + r * Math.cos(v)) * Math.sin(u);
-      a[i * 3 + 2] = r * Math.sin(v);
-    }
-    return a;
-  }
-  function cubeShell(n, s) {
-    const a = new Float32Array(n * 3);
-    const h = s / 2;
-    for (let i = 0; i < n; i++) {
-      const f = (Math.random() * 6) | 0;
-      let x = rand(-h, h), y = rand(-h, h), z = rand(-h, h);
-      if (f === 0) x = h; else if (f === 1) x = -h; else if (f === 2) y = h;
-      else if (f === 3) y = -h; else if (f === 4) z = h; else z = -h;
-      a[i * 3] = x; a[i * 3 + 1] = y; a[i * 3 + 2] = z;
-    }
-    return a;
-  }
   // ---- label sprite ----
   function labelSprite(txt, tint) {
     const c = document.createElement("canvas");
@@ -468,35 +434,6 @@ if (renderer) {
     mapGroup.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x24345f, transparent: true, opacity: 0.2 })));
   }
 
-  // ---- scattered micro-structures ("minute things") ----
-  const microGroup = new THREE.Group();
-  scene.add(microGroup);
-  const spinners = [];
-  const palette = [0xffffff, 0x9fc6ff, 0x6ad0ff, 0xbcd3ff, 0x7cf0d0, 0xc9a3ff];
-  function microCluster(kind, color, size) {
-    const n = isMobile ? 90 : 170;
-    const arr = kind === 0 ? sphere(n, size) : kind === 1 ? torus(n, size, size * 0.3) : cubeShell(n, size * 1.6);
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.BufferAttribute(arr, 3));
-    return new THREE.Points(g, new THREE.PointsMaterial({
-      size: 0.3, map: sprite, color, transparent: true, depthWrite: false,
-      blending: THREE.AdditiveBlending, opacity: 0.9,
-    }));
-  }
-  function wireBox(size, color) {
-    const geo = new THREE.EdgesGeometry(new THREE.BoxGeometry(size, size, size));
-    return new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.32 }));
-  }
-  const MICRO = isMobile ? 14 : 32;
-  for (let i = 0; i < MICRO; i++) {
-    const color = palette[(Math.random() * palette.length) | 0];
-    const obj = Math.random() < 0.45 ? wireBox(rand(2, 5), color) : microCluster((Math.random() * 3) | 0, color, rand(2, 4));
-    obj.position.set(rand(-120, 120), rand(-55, 55), rand(60, -760));
-    obj.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
-    microGroup.add(obj);
-    spinners.push({ o: obj, sx: rand(-0.25, 0.25), sy: rand(-0.25, 0.25) });
-  }
-
   // ---- starfields (two depths) ----
   function starLayer(n, spread, depth, size, color) {
     const g = new THREE.BufferGeometry();
@@ -669,9 +606,7 @@ if (renderer) {
       core.pts.rotation.y += dt * 0.02;
       planets.forEach((p) => { if (p.group.visible) p.spin(dt); });
       belts.forEach((b) => b.update(dt));
-      microGroup.rotation.y += dt * 0.012;
       mapGroup.rotation.z += dt * 0.012;
-      spinners.forEach((s) => { s.o.rotation.x += dt * s.sx; s.o.rotation.y += dt * s.sy; });
       twinkle.material.opacity = 0.5 + Math.sin(now * 0.0014) * 0.28;
       comets.forEach((c) => {
         c.ang += c.sp;
