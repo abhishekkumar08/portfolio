@@ -516,12 +516,12 @@
         ]
       },
       {
-        "name": "YAC products",
+        "name": "Product prototypes",
         "hue": 190,
-        "blurb": "Five product prototypes on one design system, each with its own backend and tests. Working names; all data is fictional.",
+        "blurb": "Five product prototypes on one design system, each with its own backend and tests. All data is fictional.",
         "items": [
           {
-            "name": "YAC CRM",
+            "name": "Enishi",
             "figure": "208",
             "figureLabel": "test cases",
             "stat": "Web + iOS",
@@ -550,7 +550,7 @@
             ]
           },
           {
-            "name": "YAC Meet",
+            "name": "Atsumari",
             "figure": "167",
             "figureLabel": "test cases",
             "stat": "Video on an SFU",
@@ -579,7 +579,7 @@
             ]
           },
           {
-            "name": "YAC Stays",
+            "name": "Yado",
             "figure": "74",
             "figureLabel": "test cases",
             "stat": "Marketplace",
@@ -605,7 +605,7 @@
             ]
           },
           {
-            "name": "YAC Tunes",
+            "name": "Loopline",
             "figure": "55",
             "figureLabel": "generated songs",
             "stat": "Generated audio",
@@ -632,7 +632,7 @@
             ]
           },
           {
-            "name": "YAC Canvas",
+            "name": "Sumi",
             "figure": "145",
             "figureLabel": "test cases",
             "stat": "Whiteboard + diagrams",
@@ -668,7 +668,7 @@
         "blurb": "Native-feeling apps for phones.",
         "items": [
           {
-            "name": "YAC Notes",
+            "name": "Tegaki",
             "home": true,
             "figure": "182",
             "figureLabel": "test cases",
