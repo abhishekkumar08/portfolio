@@ -20,8 +20,9 @@ function siteHtml() {
         if (!page && !isUniverse) return html;
         const render = await import(`${pathToFileURL(resolve(root, "src/site/render.js")).href}?t=${Date.now()}`);
         const content = JSON.parse(readFileSync(resolve(root, "src/site/content.json"), "utf8"));
+        content.site.version = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8")).version;
         if (isUniverse) {
-          return html.replace("<!--PROJECT_GRID-->", render.renderProjectGrid(content)).replace("<!--PROJECT_MIN-->", render.renderProjectMin(content)).replace("<!--AWARDS-->", render.renderAwardList(content));
+          return html.replace("<!--PROJECT_GRID-->", render.renderProjectGrid(content)).replace("<!--PROJECT_MIN-->", render.renderProjectMin(content)).replace("<!--AWARDS-->", render.renderAwardList(content)).replace("<!--VERSION-->", `v${content.site.version}`);
         }
         const { head, body } = render[page](content);
         return html.replace("<!--SITE_HEAD-->", head).replace("<!--SITE_BODY-->", body);

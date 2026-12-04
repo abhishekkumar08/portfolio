@@ -255,7 +255,7 @@ export function renderSite(c) {
 
     <footer class="foot">
       <div class="wrap foot-inner">
-        <span>© <span id="yr"></span> ${esc(s.name)}</span>
+        <span>© <span id="yr"></span> ${esc(s.name)} · <span class="ver">v${esc(s.version)}</span></span>
         <a href="${esc(s.universe)}">Enter the universe ↗</a>
       </div>
     </footer>`;
@@ -348,7 +348,7 @@ export function renderProjectsPage(c) {
 
     <footer class="foot">
       <div class="wrap foot-inner">
-        <span>© <span id="yr"></span> ${esc(s.name)}</span>
+        <span>© <span id="yr"></span> ${esc(s.name)} · <span class="ver">v${esc(s.version)}</span></span>
         <a href="${esc(s.universe)}">Enter the universe ↗</a>
       </div>
     </footer>`;
