@@ -4,8 +4,8 @@
   --faint: #5b648a;
   --accent: #7cc6ff;
   --accent-2: #b79dff;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-serif: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
